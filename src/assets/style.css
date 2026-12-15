@@ -156,3 +156,21 @@ footer span:first-child::before{content:"";display:inline-block;width:8px;height
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* Goodreads widget, restyled to match the page */
+#gr_custom_widget_6643025 [class*="gr_custom_header_"],
+#gr_custom_widget_6643025 center,
+#gr_custom_widget_6643025 [class*="gr_custom_review_"],
+#gr_custom_widget_6643025 [class*="gr_custom_rating_"],
+#gr_custom_widget_6643025 [class*="gr_custom_tags_"]{display:none!important}
+#gr_custom_widget_6643025 [class*="gr_custom_container_"]{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4rem;border:0!important;background:none!important;padding:0!important;width:auto!important;font:inherit}
+#gr_custom_widget_6643025 [class*="gr_custom_each_container_"]{display:flex;flex-direction:column;margin:0!important;padding:0!important;border:0!important;width:auto!important;clear:none!important}
+#gr_custom_widget_6643025 [class*="gr_custom_book_container_"]{float:none!important;margin:0 0 .8rem!important;height:auto!important;overflow:hidden;aspect-ratio:2/3;background:#f2f2f2;width:100%!important}
+#gr_custom_widget_6643025 img{width:100%!important;height:100%!important;object-fit:cover;display:block;transition:transform .8s var(--out)}
+#gr_custom_widget_6643025 [class*="gr_custom_each_container_"]:hover img{transform:scale(1.05)}
+#gr_custom_widget_6643025 a{color:var(--ink)!important;text-decoration:none}
+#gr_custom_widget_6643025 [class*="gr_custom_title_"]{font:1.2rem/1.3 var(--sys)}
+#gr_custom_widget_6643025 [class*="gr_custom_author_"]{font:bold 1.1rem/1.2 var(--sys);color:var(--ink35);text-transform:uppercase;margin-top:.3rem}
+#gr_custom_widget_6643025 [class*="gr_custom_author_"] a{color:var(--ink35)!important}
+#gr_custom_widget_6643025 br{display:none}
+@media (max-width:760px){#gr_custom_widget_6643025 [class*="gr_custom_container_"]{grid-template-columns:repeat(3,1fr)}}
