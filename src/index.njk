@@ -59,23 +59,6 @@ permalink: /index.html
     </div>
   </div>
 
-  {%- set manual = [] %}
-  {%- for x in collections.pages.reading.data.books %}{% if x.title %}{% set manual = (manual.push(x), manual) %}{% endif %}{% endfor %}
-  {%- set shelf = books if (books and books.length) else manual %}
-  {%- if shelf.length %}
-  <section class="reading rv" id="reading">
-    <p class="eyebrow">Recently read</p>
-    <ul id="books">
-      {%- for b in shelf | batch(6) | first %}
-      {%- set cover = b.image if (b.image and "://" in b.image) else ("images/" + b.image if b.image else ("https://covers.openlibrary.org/b/isbn/" + b.isbn + "-L.jpg" if b.isbn else "")) %}
-      <li><a href="{{ b.link or ('https://openlibrary.org/isbn/' + b.isbn if b.isbn else '#') }}" style="color:inherit;text-decoration:none">
-        <div class="cover">{% if cover %}<img src="{{ cover }}" alt="" loading="lazy">{% endif %}</div>
-        <span class="bt">{{ b.title }}</span><span class="ba">{{ b.author }}</span>
-      </a></li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endif %}
 
   <section class="about rv" id="about">
     <div>

@@ -33,11 +33,6 @@ sets the order on the page (`01-` comes first). Entries without a description sh
 Folders: `now` (the current works under the name), `works`, `research`, `programmes`.
 `home.md`, `studio.md` and `about.md` hold the remaining texts.
 
-## Reading list
-
-The "Recently read" covers can come from Goodreads once a day. The feed address is stored as the
-repository secret `GOODREADS_RSS` (Settings → Secrets and variables → Actions), never in the files.
-
 ## Design
 
 Layout: `src/index.njk`. Styles: `src/assets/style.css`. Animation and accordions: `src/assets/site.js`.
