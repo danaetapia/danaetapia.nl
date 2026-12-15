@@ -69,7 +69,7 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 .sec > button .arrow::before{left:0;right:0;top:5.5px;height:1px}
 .sec > button .arrow::after{top:0;bottom:0;left:5.5px;width:1px}
 .sec > button:hover .h,.sec.open > button .h{color:var(--red)}
-.sec > button:hover .h{transform:translateX(6px)}
+
 .sec.open > button .arrow{transform:rotate(45deg)}
 .sec.open > button .arrow::before,.sec.open > button .arrow::after{background:var(--red)}
 
@@ -85,9 +85,9 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 .it .t{grid-column:1;font:bold 1.2rem/1.4 var(--sys);color:var(--ink);transition:color .4s,padding .6s var(--io)}
 .it .y{grid-column:3;font:bold 1.1rem/1.2 var(--sys);color:var(--ink35);text-transform:uppercase}
 .it > button:hover .t,.it.open .t{color:var(--red)}
-.it > button:hover .t{padding-left:8px}
+
 .it.static > button{cursor:default}
-.it.static > button:hover .t{color:inherit;padding-left:0}
+.it.static > button:hover .t{color:inherit}
 
 .detail{display:block;padding:.2rem 0 2.4rem;max-width:66rem}
 .detail > :nth-child(2){margin-top:1.6rem;max-width:48rem}
