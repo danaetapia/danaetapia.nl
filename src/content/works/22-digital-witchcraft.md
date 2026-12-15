@@ -1,4 +1,7 @@
 ---
+images:
+  - src: "digital-witchcraft.jpg"
+    caption: "Film still"
 title: "Digital Witchcraft"
 dates: "2018–2019"
 format: "Short documentary film · Worm, Rotterdam"

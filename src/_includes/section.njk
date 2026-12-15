@@ -1,7 +1,7 @@
 {#- One accordion section (Works, Research, Programmes). Expects: id, heading, list; split = selected first, then an archive. -#}
 {%- macro row(entry) %}
     {%- set d = entry.data %}
-    {%- set hasDetail = d.items or (entry.content | striptags | trim) or d.image or d.field or d.format or d.links %}
+    {%- set hasDetail = d.items or (entry.content | striptags | trim) or d.image or d.images or d.field or d.format or d.links %}
     <div class="it{% if not hasDetail %} static{% endif %}">
       <button{% if hasDetail %} aria-expanded="false"{% endif %}><span class="t">{% if d.url and not hasDetail %}<a href="{{ d.url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</span>{% if d.dates %}<span class="y">{{ d.dates }}</span>{% endif %}{% if d.line %}<span class="l">{{ d.line }}</span>{% endif %}</button>
       {%- if hasDetail %}

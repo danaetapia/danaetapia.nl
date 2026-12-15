@@ -1,4 +1,7 @@
 ---
+images:
+  - src: "the-digital-justice-house.jpg"
+    caption: "Pamphlet, ARTICLE 19, 2022"
 links:
   - label: "View"
     url: "https://digitalwitchcraft.works/The-Digital-Justice-House"

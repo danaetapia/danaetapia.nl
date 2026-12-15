@@ -1,4 +1,9 @@
 ---
+images:
+  - src: "operational-closure-dnb.jpg"
+    caption: "De Nederlandsche Bank, Amsterdam, 2026"
+  - src: "operational-closure-web.jpg"
+    caption: "Web version, 2025"
 title: "Operational Closure"
 dates: "2025–2027"
 format: "Web work, generative projection, local language model · De Nederlandsche Bank, Amsterdam"

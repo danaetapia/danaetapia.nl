@@ -1,4 +1,7 @@
 ---
+images:
+  - src: "dream-oracle.jpg"
+    caption: "A reading"
 title: "Dream Oracle"
 dates: "2021"
 format: "Generative web oracle, JavaScript"

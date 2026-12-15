@@ -1,4 +1,9 @@
 ---
+images:
+  - src: "templum-altar.jpg"
+    caption: "The altar, Rijksakademie Open Studios, 2023"
+  - src: "templum-ceremony.jpg"
+    caption: "Visitors during a ceremony"
 title: "Templum"
 dates: "2023"
 format: "Altar installation, generative video · Rijksakademie Open Studios, Amsterdam · Panke Gallery, Berlin, 2025"

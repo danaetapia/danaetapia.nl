@@ -13,7 +13,13 @@
     {{ entry.content | safe }}
     {% for l in d.links %}<a class="more" href="{{ l.url }}">{{ l.label }}</a>{% if not loop.last %} &nbsp; {% endif %}{% endfor %}
   </div>
-  {%- if d.image %}
+  {%- if d.images %}
+  <div class="gallery">
+    {%- for im in d.images %}
+    <figure><div class="vis"><img src="images/{{ im.src }}" alt="{{ d.title }}{% if im.caption %}, {{ im.caption }}{% endif %}" loading="lazy"></div>{% if im.caption %}<figcaption>{{ im.caption }}</figcaption>{% endif %}</figure>
+    {%- endfor %}
+  </div>
+  {%- elif d.image %}
   <div class="vis"><img src="images/{{ d.image }}" alt="{{ d.title }}" loading="lazy"></div>
   {%- elif d.field %}
   <div class="vis"><div class="field"><i></i><i></i></div></div>
