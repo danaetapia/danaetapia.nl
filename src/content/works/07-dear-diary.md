@@ -1,8 +1,7 @@
 ---
 title: "Dear Diary"
 dates: "2024"
-format: "Generative screen work"
-image: ""
+format: "Automated journal, website and installation · Rijksakademie, Amsterdam"
 links:
   - label: "View"
     url: "https://digitalwitchcraft.net/DearDiary/"

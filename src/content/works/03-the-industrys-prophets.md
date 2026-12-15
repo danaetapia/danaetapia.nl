@@ -2,7 +2,6 @@
 title: "The Industry's Prophets"
 dates: "2026"
 format: "Oracle series · MozFest, Barcelona · De Nederlandsche Bank, Amsterdam"
-image: ""
 links:
   - label: "I"
     url: "https://digitalwitchcraft.net/TheWitchAndTheEngineer/"
