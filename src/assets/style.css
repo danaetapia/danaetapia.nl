@@ -52,8 +52,7 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 
 /* now */
 .now{padding:3rem 0 var(--pad)}
-.entry{display:grid;grid-template-columns:var(--cols);gap:0 2.4rem;align-items:baseline;border-top:1px solid var(--rule);padding:1.4rem 0 1.8rem}
-.entry:last-child{border-bottom:1px solid var(--rule)}
+.entry{display:grid;grid-template-columns:var(--cols);gap:0 2.4rem;align-items:baseline;padding:1.4rem 0 1.8rem}
 .entry b{grid-column:1;font:bold 1.4rem/1.2 var(--sys);color:var(--ink85)}
 .entry span{grid-column:2;font:bold 1.1rem/1.2 var(--sys);color:var(--ink35);text-transform:uppercase}
 .entry span:last-of-type{grid-column:3}
