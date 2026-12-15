@@ -1,5 +1,4 @@
 ---
-selected: true
 title: "Operational Closure"
 dates: "2025–2027"
 format: "Web work, generative projection, local language model · De Nederlandsche Bank, Amsterdam"

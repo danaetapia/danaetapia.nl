@@ -1,5 +1,4 @@
 ---
-selected: true
 title: "Nocturnal"
 dates: "2024"
 format: "Series of prints on canvas and riso prints · Rijksakademie Open Studios, Amsterdam"

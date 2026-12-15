@@ -1,5 +1,5 @@
 ---
 title: "Divination Is an Intimate Affair"
 dates: "2023"
-line: "One-on-one hybrid tarot readings with a programmed device · Control Shift Festival, Bristol"
+format: "One-on-one hybrid tarot readings with a programmed device · Control Shift Festival, Bristol"
 ---

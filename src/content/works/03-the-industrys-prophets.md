@@ -1,5 +1,4 @@
 ---
-selected: true
 title: "The Industry's Prophets"
 dates: "2026"
 format: "Oracle series · MozFest, Barcelona · De Nederlandsche Bank, Amsterdam"

@@ -1,6 +1,9 @@
 ---
 title: "Dear Diary"
 dates: "2024"
-line: "Automated journal, website and installation · Rijksakademie, Amsterdam"
-url: "https://digitalwitchcraft.net/DearDiary/"
+format: "Automated journal, website and installation · Rijksakademie, Amsterdam"
+links:
+  - label: "View"
+    url: "https://digitalwitchcraft.net/DearDiary/"
 ---
+Entries from the journal kept during the Rijksakademie residency, randomly paired with images exchanged with friends over chat. Red declarative type on a white field.

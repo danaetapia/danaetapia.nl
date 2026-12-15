@@ -40,7 +40,7 @@ permalink: /index.html
   </section>
 
   <div class="index rv">
-    {%- set id = "works" %}{% set split = true %}{% set heading = "Works" %}{% set list = collections.works %}
+    {%- set id = "works" %}{% set split = false %}{% set heading = "Works" %}{% set list = collections.works %}
     {% include "section.njk" %}
     {%- set id = "research" %}{% set split = false %}{% set heading = "Research" %}{% set list = collections.research %}
     {% include "section.njk" %}
