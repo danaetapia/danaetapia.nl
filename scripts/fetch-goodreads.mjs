@@ -3,7 +3,7 @@
 // The feed address (with its private key) comes from the GOODREADS_RSS secret, never from this file.
 import { writeFile } from "node:fs/promises";
 
-const FEED = process.env.GOODREADS_RSS;
+const FEED = (process.env.GOODREADS_RSS || "").trim().replace(/&amp;/g, "&");
 const COUNT = 6;
 const OUT = new URL("../src/_data/books.json", import.meta.url);
 
@@ -21,7 +21,15 @@ const tag = (block, name) => {
 };
 
 try {
-  const res = await fetch(FEED, { headers: { "user-agent": "danaetapia.nl build" } });
+  // Goodreads answers unknown clients with 404, so ask the way a browser does.
+  const res = await fetch(FEED, {
+    headers: {
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "accept": "application/rss+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5",
+      "accept-language": "en-US,en;q=0.9",
+    },
+    redirect: "follow",
+  });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const xml = await res.text();
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, COUNT).map(([, b]) => ({
