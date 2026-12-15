@@ -35,9 +35,15 @@ Folders: `now` (the current works under the name), `works`, `research`, `program
 
 ## Reading list
 
-The "Recently read" covers come from Goodreads once a day. The feed address is stored as the
+The "Recently read" covers can come from Goodreads once a day. The feed address is stored as the
 repository secret `GOODREADS_RSS` (Settings → Secrets and variables → Actions), never in the files.
 
 ## Design
 
 Layout: `src/index.njk`. Styles: `src/assets/style.css`. Animation and accordions: `src/assets/site.js`.
+
+### If the Goodreads feed is unavailable
+
+Write the books yourself in `src/content/reading.md`, newest first. For each one fill in `title` and `author`,
+and add the `isbn` to show its cover (covers come from Open Library). The section stays hidden while the list is empty.
+A working Goodreads feed, when there is one, takes precedence over this list.
