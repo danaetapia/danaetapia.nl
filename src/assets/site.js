@@ -25,7 +25,7 @@ document.querySelectorAll('.sec > button, .it:not(.static) > button').forEach(bt
   const greys = ['#555', '#8a8a8a', '#b9b9b9', '#b9b9b9'];
   const rnd = (a, b) => a + Math.random() * (b - a);
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  const N = innerWidth < 760 ? 26 : 46;
+  const N = innerWidth < 760 ? 13 : 23;
   for (let i = 0; i < N; i++) {
     const t = Math.random();                       /* position along the band, bottom-left to top-right */
     const off = rnd(-18, 18);                       /* distance from the band's centre line */
@@ -34,13 +34,13 @@ document.querySelectorAll('.sec > button, .it:not(.static) > button').forEach(bt
     const red = Math.random() < .72;
     el.style.cssText = [
       `left:${8 + t * 92 + off * .7}%`, `top:${100 - t * 105 + off * .7}%`,
-      `width:${rnd(6, 34)}vmax`, `height:${rnd(.8, 7)}vmax`,
+      `width:${rnd(10, 36)}vmax`, `height:${rnd(2, 6)}px`,
       `background:${red ? pick(reds) : pick(greys)}`,
       `--o:${red ? rnd(.75, 1) : rnd(.5, .85)}`, `opacity:var(--o)`,
     ].join(';');
     bg.appendChild(el);
     /* animated with the Web Animations API: Safari does not apply CSS variables inside @keyframes */
-    const d = rnd(1.5, 7), o = red ? rnd(.75, 1) : rnd(.5, .85), dur = rnd(16, 34) * 1000;
+    const d = rnd(1.5, 7), o = red ? rnd(.75, 1) : rnd(.5, .85), dur = rnd(24, 51) * 1000;
     const base = 'translate(-50%,-50%) rotate(-45deg) ';
     if (el.animate) {
       el.animate([{transform: base + `translateX(-${d}vmax)`}, {transform: base + `translateX(${d}vmax)`}],
