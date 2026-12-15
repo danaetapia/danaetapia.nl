@@ -27,7 +27,7 @@ items:
   - title: "Intentionality, Prophecy and Ancestry"
     note: "Akademie Schloss Solitude, Stuttgart, 2021"
   - title: "Creative Strategies to Tackle the Intersection between Digital Technologies and the Climate Emergency"
-    note: "Internet Governance Forum, Katowice, 2021"
+    note: "Internet Governance Forum, online, 2021"
   - title: "Climate Defenders and Digital Civic Space"
     note: "Stockholm Internet Forum, Stockholm, 2021"
   - title: "Contestational Computing"

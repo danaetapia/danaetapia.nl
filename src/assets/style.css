@@ -45,7 +45,7 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 .legend p{margin:0}
 
 /* page */
-.page{position:relative;z-index:1;padding:0 var(--pad);background:linear-gradient(rgba(255,255,255,0) 0,rgba(255,255,255,.12) 5rem,rgba(255,255,255,.3) 11rem,rgba(255,255,255,.5) 17rem,rgba(255,255,255,.68) 23rem,rgba(255,255,255,.81) 29rem,rgba(255,255,255,.88) 35rem,rgba(255,255,255,.9) 40rem)}
+.page{position:relative;z-index:1;padding:0 var(--pad);background:linear-gradient(rgba(255,255,255,0) 0,rgba(255,255,255,.12) 5rem,rgba(255,255,255,.3) 11rem,rgba(255,255,255,.5) 17rem,rgba(255,255,255,.68) 23rem,rgba(255,255,255,.81) 29rem,rgba(255,255,255,.88) 35rem,rgba(255,255,255,.9) 40rem,rgba(255,255,255,.9) calc(100% - 40rem),rgba(255,255,255,.88) calc(100% - 35rem),rgba(255,255,255,.81) calc(100% - 29rem),rgba(255,255,255,.68) calc(100% - 23rem),rgba(255,255,255,.5) calc(100% - 17rem),rgba(255,255,255,.3) calc(100% - 11rem),rgba(255,255,255,.12) calc(100% - 5rem),rgba(255,255,255,0) 100%)}
 .eyebrow{margin:0 0 1.6rem}
 
 /* now */
@@ -118,7 +118,7 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 .loading{grid-column:1/-1;font:bold 1.1rem var(--sys);color:var(--ink35);text-transform:uppercase}
 
 /* about */
-.about{display:grid;grid-template-columns:var(--cols);gap:0 2.4rem;align-items:start;padding-bottom:var(--pad)}
+.about{display:grid;grid-template-columns:var(--cols);gap:0 2.4rem;align-items:start;padding-bottom:var(--pad);min-height:100vh;box-sizing:border-box;scroll-margin-top:9rem}
 .about > div{grid-column:2/-1;grid-row:1;max-width:66rem}
 .about p{margin:0 0 1em}
 .about .credere{font-style:italic;color:var(--ink85)}
