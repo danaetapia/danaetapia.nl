@@ -1,6 +1,6 @@
 {#- One accordion section (Works, Research, Programmes). Expects: id, heading, list. -#}
 <div class="sec" id="{{ id }}">
-  <button aria-expanded="false"><span class="h">{{ heading }}</span><span class="c">{{ list.length }}</span><span class="arrow"></span></button>
+  <button aria-expanded="false"><span class="h">{{ heading }}</span><span class="arrow"></span></button>
   <div class="panel"><div><div class="items fade">
     {%- for entry in list %}
     {%- set d = entry.data %}
