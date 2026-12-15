@@ -1,0 +1,97 @@
+---
+permalink: /index.html
+---
+{%- set home = collections.pages.home.data -%}
+{%- set studio = collections.pages.studio -%}
+{%- set about = collections.pages.about -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ home.name | title }}</title>
+<meta name="description" content="{{ home.description }}">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<div class="bar"><a href="#about">About</a></div>
+
+<header class="hero" id="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="legend">
+    <h1>{{ home.name }}</h1>
+    <p class="kicker small">{{ home.tagline }}</p>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="now rv" id="now">
+    <p class="eyebrow">Now</p>
+    {%- for e in collections.now %}
+    <div class="entry">
+      <b>{{ e.data.title }}</b>
+      <span>{{ e.data.place }}</span>
+      <span>{{ e.data.dates }}</span>
+      {{ e.content | safe }}
+    </div>
+    {%- endfor %}
+  </section>
+
+  <div class="index rv">
+    {%- set id = "works" %}{% set heading = "Works" %}{% set list = collections.works %}
+    {% include "section.njk" %}
+    {%- set id = "research" %}{% set heading = "Research" %}{% set list = collections.research %}
+    {% include "section.njk" %}
+    {%- set id = "programmes" %}{% set heading = "Programmes" %}{% set list = collections.programmes %}
+    {% include "section.njk" %}
+
+    <div class="sec" id="studio">
+      <button aria-expanded="false"><span class="h">Studio</span><span class="c">{{ studio.data.short }}</span><span class="arrow"></span></button>
+      <div class="panel"><div><div class="detail fade">
+        <div>
+          {{ studio.content | safe }}
+          {% for l in studio.data.links %}<a class="more" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+        </div>
+        <div><p class="fmt">Team</p><p>{% for m in studio.data.team %}{{ m }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
+      </div></div></div>
+    </div>
+  </div>
+
+  {%- if books and books.length %}
+  <section class="reading rv" id="reading">
+    <p class="eyebrow">Recently read</p>
+    <ul id="books">
+      {%- for b in books %}
+      <li><a href="{{ b.link }}" style="color:inherit;text-decoration:none">
+        <div class="cover">{% if b.image %}<img src="{{ b.image }}" alt="" loading="lazy">{% endif %}</div>
+        <span class="bt">{{ b.title }}</span><span class="ba">{{ b.author }}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <section class="about rv" id="about">
+    <div>
+      <p class="eyebrow">About</p>
+      {{ about.content | safe }}
+      <div class="contact">
+        {%- for l in about.data.links %}
+        <a href="{{ l.url }}">{{ l.label }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- if about.data.portrait %}
+    <figure class="portrait"><img src="/images/{{ about.data.portrait }}" alt="Portrait of Danae Tapia"></figure>
+    {%- endif %}
+  </section>
+
+</main>
+
+<footer><span>Rotterdam</span><span>danaetapia.nl</span></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

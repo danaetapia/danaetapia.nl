@@ -1,0 +1,13 @@
+{
+  "name": "danaetapia.nl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "books": "node scripts/fetch-goodreads.mjs",
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+{#- The open state of one entry: format line, text, links, then image or list. -#}
+{%- set d = entry.data -%}
+{%- if d.items -%}
+<div class="plain fade">
+  {%- for x in d.items %}
+  <span>{% if x.url %}<a href="{{ x.url }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}{% if x.note %} <i>{{ x.note }}</i>{% endif %}</span>
+  {%- endfor %}
+</div>
+{%- else -%}
+<div class="detail fade">
+  <div>
+    {% if d.format %}<p class="fmt">{{ d.format }}</p>{% endif %}
+    {{ entry.content | safe }}
+    {% for l in d.links %}<a class="more" href="{{ l.url }}">{{ l.label }}</a>{% if not loop.last %} &nbsp; {% endif %}{% endfor %}
+  </div>
+  {%- if d.image %}
+  <div class="vis"><img src="/images/{{ d.image }}" alt="{{ d.title }}" loading="lazy"></div>
+  {%- elif d.field %}
+  <div class="vis"><div class="field"><i></i><i></i></div></div>
+  {%- endif %}
+</div>
+{%- endif -%}
