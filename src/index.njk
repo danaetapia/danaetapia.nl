@@ -31,7 +31,7 @@ permalink: /index.html
     <p class="eyebrow">Now</p>
     {%- for e in collections.now %}
     <div class="entry">
-      <b>{{ e.data.title }}</b>
+      <b>{% if e.data.url %}<a href="{{ e.data.url }}">{{ e.data.title }}</a>{% else %}{{ e.data.title }}{% endif %}</b>
       <span>{{ e.data.place }}</span>
       <span>{{ e.data.dates }}</span>
       {{ e.content | safe }}
@@ -54,7 +54,7 @@ permalink: /index.html
           {{ studio.content | safe }}
           {% for l in studio.data.links %}<a class="more" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
         </div>
-        <div><p class="fmt">Team</p><p>{% for m in studio.data.team %}{{ m }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
+        <div><p class="fmt">Collaborators</p><p>{% for m in studio.data.team %}{{ m }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
       </div></div></div>
     </div>
   </div>

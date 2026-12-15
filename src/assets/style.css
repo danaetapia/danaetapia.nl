@@ -175,3 +175,10 @@ footer span:first-child::before{content:"";display:inline-block;width:8px;height
 #gr_custom_widget_6643025 [class*="gr_custom_title_"]{font:bold 1.2rem/1.4 var(--sys)!important}
 #gr_custom_widget_6643025 [class*="gr_custom_author_"]{font-size:0!important}
 #gr_custom_widget_6643025 [class*="gr_custom_author_"] a{font:bold 1.1rem/1.2 var(--sys)!important;color:var(--ink35)!important;text-transform:uppercase}
+
+/* section titles in capitals */
+.eyebrow,.sec > button .h{text-transform:uppercase;letter-spacing:.02em}
+/* one-line description under a title (programmes, short works) */
+.it .l{display:block;font:400 1.2rem/1.5 var(--sys);color:var(--ink85);margin-top:.2rem}
+.entry b a{color:inherit}
+.entry b a::after{content:" >";font-weight:bold}

@@ -6,7 +6,7 @@
     {%- set d = entry.data %}
     {%- set hasDetail = d.items or (entry.content | striptags | trim) or d.image or d.field %}
     <div class="it{% if not hasDetail %} static{% endif %}">
-      <button{% if hasDetail %} aria-expanded="false"{% endif %}><span class="t">{{ d.title }}</span><span class="y">{{ d.dates }}</span></button>
+      <button{% if hasDetail %} aria-expanded="false"{% endif %}><span class="t">{{ d.title }}</span>{% if d.dates %}<span class="y">{{ d.dates }}</span>{% endif %}{% if d.line %}<span class="l">{{ d.line }}</span>{% endif %}</button>
       {%- if hasDetail %}
       <div class="panel"><div>{% include "detail.njk" %}</div></div>
       {%- endif %}

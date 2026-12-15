@@ -1,14 +1,14 @@
 ---
-title: The Industry's Prophets
-dates: 2026
-format: Oracle series · Barcelona, Amsterdam
-image:
+title: "The Industry's Prophets"
+dates: "2026"
+format: "Oracle series · MozFest, Barcelona · De Nederlandsche Bank, Amsterdam"
+image: ""
 links:
-  - label: I
-    url: https://digitalwitchcraft.net/TheWitchAndTheEngineer/
-  - label: II
-    url: https://digitalwitchcraft.net/TheCow/
+  - label: "I"
+    url: "https://digitalwitchcraft.net/TheWitchAndTheEngineer/"
+  - label: "II"
+    url: "https://digitalwitchcraft.net/TheCow/"
 ---
-*I. The Witch and the Engineer: A Hybrid Tarot Reading of the Future of Sam Altman.* A tarot oracle driven by commits to a code repository, with patron saints. MozFest, Barcelona.
+*I. The Witch and the Engineer: A Hybrid Tarot Reading of the Future of Sam Altman.* A tarot oracle driven by commits to a code repository, with patron saints. Performative lecture at MozFest, Barcelona.
 
 *II. The Cow.* A cow that reads the future from the interest rate. A session for executives of De Nederlandsche Bank.

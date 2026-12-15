@@ -1,7 +1,5 @@
 ---
-title: Artificial intelligence and religion
-dates: PhD
+title: "Artificial intelligence and religion"
+dates: "PhD, 2025–"
 ---
-Doctoral research at the European Graduate School, low-residency, to be supervised by Slavoj Žižek. A book, Digital Witchcraft, is in progress alongside it.
-
-Rijksakademie, Amsterdam, residency · Research Master, Utrecht University · MSc, University of Bristol · BSc Social Communication, Universidad de Chile
+Doctoral research at the European Graduate School, Philosophy, Art and Critical Thought, low-residency, supervised by Slavoj Žižek. A book, Digital Witchcraft, is in progress alongside it.

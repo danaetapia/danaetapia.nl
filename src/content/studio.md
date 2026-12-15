@@ -1,10 +1,11 @@
 ---
 short: DWI
 team:
-  - Danae Tapia, direction
-  - Andrés, design
-  - Miroslav, development
-  - Jon, content
+  - Harry Pot
+  - Andrés Tapia
+  - Javier Bertossi
+  - Imaabs
+  - Paz Peña
 links:
   - label: digitalwitchcraft.works
     url: https://digitalwitchcraft.works

@@ -1,22 +1,35 @@
 ---
-title: Texts
-dates: "8"
+title: "Texts"
+dates: "2019–2026"
 items:
   - title: "Funded and Unused: What Public Open-Source Money Buys"
-    note: Report, Digital Infrastructure Insights Fund, forthcoming
+    note: "Report, Digital Infrastructure Insights Fund, 2026"
+    url: "https://digitalwitchcraft.net/FundedAndUnused"
   - title: "FIAT: Spiritual Soundings on the Eve of an Axial Age"
-    note: Essay, in review
-  - title: Aura
-    note: Essay, 2025
-    url: https://digitalwitchcraft.net/aura/
-  - title: Surveillance in the Anthropocene
-    note: Report, Digital Witchcraft Institute
-  - title: Digital Justice Every Day
-    note: ARTICLE 19
-  - title: Net neutrality and Pokémon Go
-    note: Policy article, EDRi
-  - title: Cuba
-    note: Mozilla blog
-  - title: Contribution to GISWatch
-    note: APC
+    note: "Essay, in review, 2026"
+  - title: "Aura"
+    note: "Essay, 2025"
+    url: "https://digitalwitchcraft.net/aura/"
+  - title: "Digital Justice Every Day"
+    note: "Pamphlet, ARTICLE 19, 2022"
+  - title: "Surveillance in the Anthropocene"
+    note: "Artistic research, policy report and photo essay, Digital Defenders Partnership, 2022"
+  - title: "White Gold, Digital Destruction"
+    note: "With Paz Peña, Global Information Society Watch, 2021"
+  - title: "Posthuman Masochist Tremors: Stories of Fiction and Artificial Intelligence"
+    note: "Research Master thesis, Utrecht University, 2020"
+  - title: "It Starts with Free Pokémon Go, It Ends with Bolsonaro"
+    note: "EDRi and Bits of Freedom, 2019"
+    url: "https://edri.org/our-work/it-starts-with-free-pokemon-go-it-ends-with-bolsonaro/"
+  - title: "Cuba and the Internet: Digital Santería"
+    note: "Mozilla, 2019"
+    url: "https://medium.com/read-write-participate/cuba-and-the-internet-digital-santer%C3%ADa-74fdfd5c2046"
+  - title: "Hackers and Shamans, Travelers of the Black Box"
+    note: "Essay"
+  - title: "Towards a Posthuman Theory of Dreams"
+    note: "Essay"
+  - title: "Incompetent Design Against Digital Colonialism"
+    note: "Essay"
+  - title: "What Do We Talk About When We Talk About Digital Intersectionality?"
+    note: "Essay"
 ---

@@ -1,11 +1,11 @@
 ---
-title: Fiat
-dates: 2026–
-format: Room installation, sculpture, local language model
+title: "Fiat"
+dates: "2026–"
+format: "Room installation, sculpture, local language model"
 field: true
 links:
-  - label: Code
-    url: https://github.com/danaetapia/fiat
+  - label: "Code"
+    url: "https://github.com/danaetapia/fiat"
 ---
 A machine running a small language model offline on one computer. It answers questions with sentences from the artist's journals and dream records, set in red over a slowly moving colour field. The person who asked takes the answer or leaves it.
 
