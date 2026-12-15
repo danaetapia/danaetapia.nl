@@ -32,12 +32,11 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 /* hero */
 .hero{position:relative;padding:var(--pad) var(--pad) 3rem calc(var(--pad) - 2.4rem);background:transparent}
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bar45{position:absolute;transform-origin:center;transform:translate(-50%,-50%) rotate(-45deg);mix-blend-mode:multiply;
-  animation:slide var(--dur) ease-in-out var(--del) infinite alternate, flick var(--fdur) ease-in-out var(--del) infinite}
+.bar45{position:absolute;transform-origin:center;transform:translate(-50%,-50%) rotate(-45deg);mix-blend-mode:multiply}
 @keyframes slide{from{transform:translate(-50%,-50%) rotate(-45deg) translateX(calc(var(--d) * -1))}
                  to{transform:translate(-50%,-50%) rotate(-45deg) translateX(var(--d))}}
 @keyframes flick{0%,100%{opacity:var(--o)}60%{opacity:var(--o)}64%{opacity:0}72%{opacity:var(--o)}}
-.line45{position:absolute;height:6px;background:#8f8f8f;transform:translate(-50%,-50%) rotate(-45deg);opacity:.55;animation:glide var(--dur) linear var(--del) infinite}
+.line45{position:absolute;height:6px;background:#8f8f8f;transform:translate(-50%,-50%) rotate(-45deg);opacity:.55}
 @keyframes glide{from{transform:translate(-50%,-50%) rotate(-45deg) translateX(-30vw)}to{transform:translate(-50%,-50%) rotate(-45deg) translateX(30vw)}}
 
 .legend{position:relative;z-index:2;max-width:38rem;background:#fff;padding:2.4rem 2.4rem 2rem}

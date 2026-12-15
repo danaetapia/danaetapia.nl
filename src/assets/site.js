@@ -37,15 +37,26 @@ document.querySelectorAll('.sec > button, .it:not(.static) > button').forEach(bt
       `width:${rnd(6, 34)}vmax`, `height:${rnd(.8, 7)}vmax`,
       `background:${red ? pick(reds) : pick(greys)}`,
       `--o:${red ? rnd(.75, 1) : rnd(.5, .85)}`, `opacity:var(--o)`,
-      `--d:${rnd(1.5, 7)}vmax`, `--dur:${rnd(16, 34)}s`, `--del:${-rnd(0, 34)}s`, `--fdur:${rnd(24, 48)}s`
     ].join(';');
     bg.appendChild(el);
+    /* animated with the Web Animations API: Safari does not apply CSS variables inside @keyframes */
+    const d = rnd(1.5, 7), o = red ? rnd(.75, 1) : rnd(.5, .85), dur = rnd(16, 34) * 1000;
+    const base = 'translate(-50%,-50%) rotate(-45deg) ';
+    if (el.animate) {
+      el.animate([{transform: base + `translateX(-${d}vmax)`}, {transform: base + `translateX(${d}vmax)`}],
+        {duration: dur, delay: -rnd(0, dur), iterations: Infinity, direction: 'alternate', easing: 'ease-in-out'});
+      el.animate([{opacity: o, offset: 0}, {opacity: o, offset: .6}, {opacity: 0, offset: .64}, {opacity: o, offset: .72}, {opacity: o, offset: 1}],
+        {duration: rnd(24, 48) * 1000, delay: -rnd(0, 34000), iterations: Infinity, easing: 'ease-in-out'});
+    }
   }
   for (let i = 0; i < 5; i++) {
     const el = document.createElement('i');
     el.className = 'line45';
-    el.style.cssText = `left:${rnd(30, 95)}%;top:${rnd(10, 90)}%;width:${rnd(40, 90)}vmax;--dur:${rnd(60, 110)}s;--del:${-rnd(0, 110)}s`;
+    el.style.cssText = `left:${rnd(30, 95)}%;top:${rnd(10, 90)}%;width:${rnd(40, 90)}vmax`;
     bg.appendChild(el);
+    const dur = rnd(60, 110) * 1000, base = 'translate(-50%,-50%) rotate(-45deg) ';
+    if (el.animate) el.animate([{transform: base + 'translateX(-30vw)'}, {transform: base + 'translateX(30vw)'}],
+      {duration: dur, delay: -rnd(0, dur), iterations: Infinity, easing: 'linear'});
   }
 })();
 
