@@ -38,6 +38,8 @@ items:
     note: "JSConf, Honolulu, 2020"
   - title: "There Is No Suffering: The Heart Sutra and Artificial Intelligence"
     note: "Kōdai-ji Temple, Kyoto, 2019"
+  - title: "Casa de las Américas, Havana"
+    note: "2019"
   - title: "Hackers and Shamans: Travelers of the Black Box"
     note: "Hackers on Planet Earth, New York, 2018"
   - title: "MozFest, London"

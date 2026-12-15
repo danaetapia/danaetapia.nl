@@ -31,6 +31,9 @@ items:
     url: "https://medium.com/read-write-participate/cuba-and-the-internet-digital-santer%C3%ADa-74fdfd5c2046"
   - title: "Hackers and Shamans: Travelers of the Black Box"
     note: "Paper, Hackers on Planet Earth, 2018"
+  - title: "Towards a Posthuman Theory of Dreams: Aesthetic Examples"
+    note: "Paper, Utrecht University, 2018"
+    url: "https://digitalwitchcraft.works/Posthuman-dreams"
   - title: "Incompetent Design Against Digital Colonialism"
     note: "The California Review of Images and Mark Zuckerberg, 2018"
   - title: "Es un sentimiento, no traten de entenderlo"
@@ -51,6 +54,4 @@ items:
     note: "Derechos Digitales, 2014"
   - title: "Corazón Pirata"
     note: "Documentary on open licensing, BSc thesis, Universidad de Chile, 2008"
-  - title: "Towards a Posthuman Theory of Dreams"
-    note: "Essay"
 ---

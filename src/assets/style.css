@@ -180,5 +180,5 @@ footer span:first-child::before{content:"";display:inline-block;width:8px;height
 .eyebrow,.sec > button .h{text-transform:uppercase;letter-spacing:.02em}
 /* one-line description under a title (programmes, short works) */
 .it .l{display:block;font:400 1.2rem/1.5 var(--sys);color:var(--ink85);margin-top:.2rem}
-.entry b a{color:inherit}
-.entry b a::after{content:" >";font-weight:bold}
+.entry b a{color:inherit;text-decoration:none}
+.entry b a:hover{color:var(--red)}

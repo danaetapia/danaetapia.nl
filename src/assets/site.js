@@ -52,3 +52,16 @@ document.querySelectorAll('.sec > button, .it:not(.static) > button').forEach(bt
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {rootMargin: '0px 0px -10% 0px'});
 document.querySelectorAll('.rv').forEach(s => io.observe(s));
+
+// external links and files open in a new tab (also the Goodreads widget, which loads later)
+(function(){
+  function ext(root){
+    root.querySelectorAll('a[href^="http"], a[href$=".pdf"]').forEach(function(a){
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+  ext(document);
+  window.addEventListener('load', function(){ ext(document); });
+  var gr = document.getElementById('gr_custom_widget_6643025');
+  if (gr && window.MutationObserver) new MutationObserver(function(){ ext(gr); }).observe(gr, {childList:true, subtree:true});
+})();
