@@ -45,8 +45,7 @@ button:focus-visible{outline:1px solid var(--red);outline-offset:4px}
 .legend p{margin:0}
 
 /* page */
-.page{position:relative;z-index:1;padding:0 var(--pad);background:rgba(255,255,255,.9)}
-.page::before{content:"";position:absolute;left:0;right:0;top:-40px;height:40px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.9));pointer-events:none}
+.page{position:relative;z-index:1;padding:0 var(--pad);background:linear-gradient(rgba(255,255,255,0) 0,rgba(255,255,255,.12) 5rem,rgba(255,255,255,.3) 11rem,rgba(255,255,255,.5) 17rem,rgba(255,255,255,.68) 23rem,rgba(255,255,255,.81) 29rem,rgba(255,255,255,.88) 35rem,rgba(255,255,255,.9) 40rem)}
 .eyebrow{margin:0 0 1.6rem}
 
 /* now */
