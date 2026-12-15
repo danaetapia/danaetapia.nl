@@ -1,4 +1,5 @@
 ---
+selected: true
 title: "House That Does Not Live Long"
 dates: "2027"
 format: "Biomaterial piano installation, live sound performance · APE LAB · Nam June Paik Art Center, Seoul"

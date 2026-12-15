@@ -1,16 +1,23 @@
-{#- One accordion section (Works, Research, Programmes). Expects: id, heading, list. -#}
-<div class="sec" id="{{ id }}">
-  <button aria-expanded="false"><span class="h">{{ heading }}</span><span class="arrow"></span></button>
-  <div class="panel"><div><div class="items fade">
-    {%- for entry in list %}
+{#- One accordion section (Works, Research, Programmes). Expects: id, heading, list; split = selected first, then an archive. -#}
+{%- macro row(entry) %}
     {%- set d = entry.data %}
     {%- set hasDetail = d.items or (entry.content | striptags | trim) or d.image or d.field %}
     <div class="it{% if not hasDetail %} static{% endif %}">
-      <button{% if hasDetail %} aria-expanded="false"{% endif %}><span class="t">{{ d.title }}</span>{% if d.dates %}<span class="y">{{ d.dates }}</span>{% endif %}{% if d.line %}<span class="l">{{ d.line }}</span>{% endif %}</button>
+      <button{% if hasDetail %} aria-expanded="false"{% endif %}><span class="t">{% if d.url and not hasDetail %}<a href="{{ d.url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</span>{% if d.dates %}<span class="y">{{ d.dates }}</span>{% endif %}{% if d.line %}<span class="l">{{ d.line }}</span>{% endif %}</button>
       {%- if hasDetail %}
-      <div class="panel"><div>{% include "detail.njk" %}</div></div>
+      <div class="panel"><div>{% set entry = entry %}{% include "detail.njk" %}</div></div>
       {%- endif %}
     </div>
-    {%- endfor %}
+{%- endmacro %}
+<div class="sec" id="{{ id }}">
+  <button aria-expanded="false"><span class="h">{{ heading }}</span><span class="arrow"></span></button>
+  <div class="panel"><div><div class="items fade">
+    {%- if split %}
+      {%- for entry in list %}{% if entry.data.selected %}{{ row(entry) }}{% endif %}{% endfor %}
+      <p class="sub">Archive</p>
+      {%- for entry in list %}{% if not entry.data.selected %}{{ row(entry) }}{% endif %}{% endfor %}
+    {%- else %}
+      {%- for entry in list %}{{ row(entry) }}{% endfor %}
+    {%- endif %}
   </div></div></div>
 </div>

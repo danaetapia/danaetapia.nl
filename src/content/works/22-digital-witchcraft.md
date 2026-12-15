@@ -1,4 +1,5 @@
 ---
+selected: true
 title: "Digital Witchcraft"
 dates: "2018–2019"
 format: "Short documentary film · Worm, Rotterdam"

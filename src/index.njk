@@ -40,9 +40,9 @@ permalink: /index.html
   </section>
 
   <div class="index rv">
-    {%- set id = "works" %}{% set heading = "Works" %}{% set list = collections.works %}
+    {%- set id = "works" %}{% set split = true %}{% set heading = "Works" %}{% set list = collections.works %}
     {% include "section.njk" %}
-    {%- set id = "research" %}{% set heading = "Research" %}{% set list = collections.research %}
+    {%- set id = "research" %}{% set split = false %}{% set heading = "Research" %}{% set list = collections.research %}
     {% include "section.njk" %}
     {%- set id = "programmes" %}{% set heading = "Programmes" %}{% set list = collections.programmes %}
     {% include "section.njk" %}

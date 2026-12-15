@@ -1,4 +1,5 @@
 ---
+selected: true
 title: "Templum"
 dates: "2023"
 format: "Altar installation, generative video · Rijksakademie Open Studios, Amsterdam · Panke Gallery, Berlin, 2025"

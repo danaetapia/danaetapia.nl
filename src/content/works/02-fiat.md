@@ -1,4 +1,5 @@
 ---
+selected: true
 title: "Fiat"
 dates: "2026–"
 format: "Room installation, sculpture, local language model · Waag, Amsterdam"

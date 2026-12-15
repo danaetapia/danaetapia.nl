@@ -182,3 +182,6 @@ footer span:first-child::before{content:"";display:inline-block;width:8px;height
 .it .l{display:block;font:400 1.2rem/1.5 var(--sys);color:var(--ink85);margin-top:.2rem}
 .entry b a{color:inherit;text-decoration:none}
 .entry b a:hover{color:var(--red)}
+.sub{font:bold 1.1rem/1.2 var(--sys);text-transform:uppercase;letter-spacing:.02em;color:var(--ink35);margin:2.4rem 0 .4rem}
+.it .t a{color:inherit;text-decoration:none}
+.it.static .t a:hover{color:var(--red)}

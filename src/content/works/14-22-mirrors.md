@@ -1,4 +1,5 @@
 ---
+selected: true
 title: "22 Mirrors"
 dates: "2021–2022"
 format: "Oracle deck, manuscript, public ritual · Climate-KIC · V2_, Rotterdam"
