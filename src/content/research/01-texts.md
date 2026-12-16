@@ -54,6 +54,8 @@ items:
     note: "Derechos Digitales, 2014"
   - title: "Is It a Bird? Is It Superman? No, It Is a Drone! Surveillance and New Technologies in the Araucanía Region"
     note: "Derechos Digitales, 2014"
+  - title: "Trajectories in Public Management and their Gendered Narratives"
+    note: "MSc dissertation, University of Bristol, 2013"
   - title: "Corazón Pirata"
     note: "Documentary on open licensing, BSc thesis, Universidad de Chile, 2008"
 ---
