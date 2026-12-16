@@ -1,0 +1,23 @@
+---
+title: "Grants and commissions"
+dates: "2019–2026"
+items:
+  - title: "Digital Infrastructure Insights Fund (D//F)"
+    note: "Commission, exploratory report, 2026"
+  - title: "Arts Council Korea (ARKO)"
+    note: "APE LAB Phase 2, House That Does Not Live Long, 2026"
+  - title: "CBK Rotterdam"
+    note: "Impuls & Verdieping, Operational Closure, 2025"
+  - title: "Stimuleringsfonds Creatieve Industrie"
+    note: "Digital Culture, Digital Witchcraft Lab, 2019 and 2022"
+  - title: "Digital Defenders Partnership"
+    note: "Research grant, Surveillance in the Anthropocene, 2022"
+  - title: "EU Climate-KIC"
+    note: "Commission, 22 Mirrors, 2021"
+  - title: "Hivos"
+    note: "Commission, Gato.earth, 2020"
+  - title: "European Cultural Foundation"
+    note: "The Spell Book, 2020"
+  - title: "Fondos de Cultura, Government of Chile"
+    note: "Research grant on literary bots and autopoiesis, 2019"
+---

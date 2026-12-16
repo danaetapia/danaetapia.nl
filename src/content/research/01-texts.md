@@ -23,6 +23,8 @@ items:
     note: "Book chapter, Hackers and Designers, 2021"
   - title: "Posthuman Masochist Tremors: A Literary Clinical Analysis of Three Works of Fiction that Depict the Implementation of Advanced Automated Technologies"
     note: "Research Master thesis, Utrecht University, 2020"
+  - title: "Realidades Virtuales"
+    note: "JOIA Magazine, Santiago, 2020"
   - title: "It Starts with Free Pokémon Go, It Ends with Bolsonaro"
     note: "EDRi and Bits of Freedom, 2019"
     url: "https://edri.org/our-work/it-starts-with-free-pokemon-go-it-ends-with-bolsonaro/"

@@ -1,11 +1,9 @@
 ---
-title: "Education and residencies"
-dates: "2004–2024"
+title: "Education"
+dates: "2004–"
 items:
-  - title: "Rijksakademie van Beeldende Kunsten, Amsterdam"
-    note: "Resident, 2022–2024"
-  - title: "Akademie Schloss Solitude, Stuttgart"
-    note: "Fellow, 2021"
+  - title: "PhD candidate, Philosophy, Art and Critical Thought, European Graduate School"
+    note: "2025–"
   - title: "Research Master, Comparative Literary Studies, Utrecht University"
     note: "2018–2020"
   - title: "Deleuze Seminar and Summer School with Rosi Braidotti, Netherlands Research School for Literary Studies"
