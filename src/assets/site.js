@@ -18,46 +18,24 @@ document.querySelectorAll('.sec > button, .it:not(.static) > button').forEach(bt
   });
 });
 
-/* background: 45-degree bars sliding along a diagonal band (after the DWI site) */
+/* background: five thin 45-degree lines in different reds, drifting slowly */
 (() => {
   const bg = document.querySelector('.hero .bg');
-  const reds = ['#e30613', '#e30613', '#c4000f', '#ff3b45', '#9e000a'];
-  const greys = ['#555', '#8a8a8a', '#b9b9b9', '#b9b9b9'];
+  const reds = ['#e30613', '#9e000a', '#ff3b45', '#c4000f', '#ff7a80'];
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  const N = innerWidth < 760 ? 13 : 23;
-  for (let i = 0; i < N; i++) {
-    const t = Math.random();                       /* position along the band, bottom-left to top-right */
-    const off = rnd(-18, 18);                       /* distance from the band's centre line */
+  const base = 'translate(-50%,-50%) rotate(-45deg) ';
+  reds.forEach((c, i) => {
+    const t = (i + rnd(.2, .8)) / reds.length;     /* spread evenly along the band, bottom-left to top-right */
+    const off = rnd(-12, 12);
     const el = document.createElement('i');
     el.className = 'bar45';
-    const red = Math.random() < .72;
-    el.style.cssText = [
-      `left:${8 + t * 92 + off * .7}%`, `top:${100 - t * 105 + off * .7}%`,
-      `width:${rnd(10, 36)}vmax`, `height:${rnd(2, 6)}px`,
-      `background:${red ? pick(reds) : pick(greys)}`,
-      `--o:${red ? rnd(.75, 1) : rnd(.5, .85)}`, `opacity:var(--o)`,
-    ].join(';');
+    el.style.cssText = `left:${20 + t * 80 + off * .7}%;top:${95 - t * 95 + off * .7}%;width:${rnd(30, 60)}vmax;height:${rnd(2, 5)}px;background:${c};opacity:${rnd(.75, 1)}`;
     bg.appendChild(el);
-    /* animated with the Web Animations API: Safari does not apply CSS variables inside @keyframes */
-    const d = rnd(1.5, 7), o = red ? rnd(.75, 1) : rnd(.5, .85), dur = rnd(24, 51) * 1000;
-    const base = 'translate(-50%,-50%) rotate(-45deg) ';
-    if (el.animate) {
-      el.animate([{transform: base + `translateX(-${d}vmax)`}, {transform: base + `translateX(${d}vmax)`}],
-        {duration: dur, delay: -rnd(0, dur), iterations: Infinity, direction: 'alternate', easing: 'ease-in-out'});
-      el.animate([{opacity: o, offset: 0}, {opacity: o, offset: .6}, {opacity: 0, offset: .64}, {opacity: o, offset: .72}, {opacity: o, offset: 1}],
-        {duration: rnd(24, 48) * 1000, delay: -rnd(0, 34000), iterations: Infinity, easing: 'ease-in-out'});
-    }
-  }
-  for (let i = 0; i < 5; i++) {
-    const el = document.createElement('i');
-    el.className = 'line45';
-    el.style.cssText = `left:${rnd(30, 95)}%;top:${rnd(10, 90)}%;width:${rnd(40, 90)}vmax`;
-    bg.appendChild(el);
-    const dur = rnd(60, 110) * 1000, base = 'translate(-50%,-50%) rotate(-45deg) ';
-    if (el.animate) el.animate([{transform: base + 'translateX(-30vw)'}, {transform: base + 'translateX(30vw)'}],
-      {duration: dur, delay: -rnd(0, dur), iterations: Infinity, easing: 'linear'});
-  }
+    /* Web Animations API: Safari does not apply CSS variables inside @keyframes */
+    const d = rnd(3, 8), dur = rnd(30, 55) * 1000;
+    if (el.animate) el.animate([{transform: base + `translateX(-${d}vmax)`}, {transform: base + `translateX(${d}vmax)`}],
+      {duration: dur, delay: -rnd(0, dur), iterations: Infinity, direction: 'alternate', easing: 'ease-in-out'});
+  });
 })();
 
 /* reveal on scroll */
