@@ -5,8 +5,6 @@ links:
     url: mailto:danae@danaetapia.nl
   - label: CV
     url: cv.pdf
-  - label: GitHub
-    url: https://github.com/danaetapia
   - label: LinkedIn
     url: https://www.linkedin.com/in/danaetapia/
   - label: Blog
