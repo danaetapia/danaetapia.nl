@@ -16,7 +16,7 @@
   {%- if d.images %}
   <div class="gallery">
     {%- for im in d.images %}
-    <figure><div class="vis"><img src="images/{{ im.src }}" alt="{{ d.title }}{% if im.caption %}, {{ im.caption }}{% endif %}" loading="lazy"></div>{% if im.caption %}<figcaption>{{ im.caption }}</figcaption>{% endif %}</figure>
+    <figure><div class="vis">{% if im.src.endsWith(".mp4") %}<video src="images/{{ im.src }}"{% if im.poster %} poster="images/{{ im.poster }}"{% endif %} autoplay muted loop playsinline preload="none" aria-label="{{ d.title }}{% if im.caption %}, {{ im.caption }}{% endif %}"></video>{% else %}<img src="images/{{ im.src }}" alt="{{ d.title }}{% if im.caption %}, {{ im.caption }}{% endif %}" loading="lazy">{% endif %}</div>{% if im.caption %}<figcaption>{{ im.caption }}</figcaption>{% endif %}</figure>
     {%- endfor %}
   </div>
   {%- elif d.image %}

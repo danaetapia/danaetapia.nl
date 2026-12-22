@@ -190,7 +190,7 @@ footer span:first-child::before{content:"";display:inline-block;width:8px;height
 }
 
 /* work images */
-.detail .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.detail .vis video,.detail .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .gallery{display:grid;gap:1.6rem}
 .gallery figure{margin:0}
 .gallery .vis{margin:0}

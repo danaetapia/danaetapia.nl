@@ -1,4 +1,8 @@
 ---
+images:
+  - src: "the-industrys-prophets.mp4"
+    poster: "the-industrys-prophets.jpg"
+    caption: "The Cow"
 title: "The Industry's Prophets"
 dates: "2026"
 format: "Oracle series · MozFest, Barcelona · De Nederlandsche Bank, Amsterdam"
