@@ -4,8 +4,6 @@ images:
     caption: "Eight of the 22 cards"
   - src: "22-mirrors.jpg"
     caption: "Cards from the oracle deck"
-  - src: "22-mirrors-panke.jpg"
-    caption: "Panke Gallery, Berlin, 2025"
 title: "22 Mirrors"
 dates: "2021–2022"
 format: "Oracle deck, manuscript, public ritual · Climate-KIC · V2_, Rotterdam"

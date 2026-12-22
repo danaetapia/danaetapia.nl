@@ -14,6 +14,7 @@ items:
     note: "Essay, Soapbox journal, 2023"
   - title: "Surveillance in the Anthropocene"
     note: "Artistic research, policy report and photo essay, Digital Defenders Partnership, 2022"
+    url: "https://digitalwitchcraft.works/AnthropoceneSurveillance"
   - title: "Digital Justice Every Day"
     note: "Policy resource, ARTICLE 19, 2022"
   - title: "White Gold, Digital Destruction"
