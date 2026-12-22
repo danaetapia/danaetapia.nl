@@ -1,5 +1,7 @@
 ---
 images:
+  - src: "22-mirrors-cards.jpg"
+    caption: "Eight of the 22 cards"
   - src: "22-mirrors.jpg"
     caption: "Cards from the oracle deck"
 title: "22 Mirrors"

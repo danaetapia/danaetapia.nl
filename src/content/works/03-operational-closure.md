@@ -2,6 +2,8 @@
 images:
   - src: "operational-closure-dnb.jpg"
     caption: "De Nederlandsche Bank, Amsterdam, 2026"
+  - src: "operational-closure-field.jpg"
+    caption: "The red field"
   - src: "operational-closure-web.jpg"
     caption: "Web version, 2025"
 title: "Operational Closure"

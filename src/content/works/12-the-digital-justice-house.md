@@ -2,6 +2,8 @@
 images:
   - src: "the-digital-justice-house.jpg"
     caption: "Pamphlet, ARTICLE 19, 2022"
+  - src: "the-digital-justice-house-four-day-week.jpg"
+    caption: "Four-day work week"
 links:
   - label: "View"
     url: "https://digitalwitchcraft.works/The-Digital-Justice-House"

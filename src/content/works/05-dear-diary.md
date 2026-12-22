@@ -1,4 +1,7 @@
 ---
+images:
+  - src: "dear-diary.jpg"
+    caption: "An entry"
 title: "Dear Diary"
 dates: "2024"
 format: "Automated journal, website and installation · Rijksakademie, Amsterdam"
