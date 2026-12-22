@@ -4,6 +4,8 @@ dates: "2019–2026"
 items:
   - title: "Digital Infrastructure Insights Fund (D//F)"
     note: "Commission, exploratory report, 2026"
+  - title: "Mondriaan Fonds"
+    note: "International Art Presentation, House That Does Not Live Long, Seoul, 2026"
   - title: "Arts Council Korea (ARKO)"
     note: "APE LAB Phase 2, House That Does Not Live Long, 2026"
   - title: "CBK Rotterdam"
