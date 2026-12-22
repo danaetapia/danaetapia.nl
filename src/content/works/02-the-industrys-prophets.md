@@ -2,7 +2,9 @@
 images:
   - src: "the-industrys-prophets.mp4"
     poster: "the-industrys-prophets.jpg"
-    caption: "The Cow"
+    caption: "II. The Cow"
+  - src: "the-witch-and-the-engineer.jpg"
+    caption: "I. The Witch and the Engineer"
 title: "The Industry's Prophets"
 dates: "2026"
 format: "Oracle series · MozFest, Barcelona · De Nederlandsche Bank, Amsterdam"
