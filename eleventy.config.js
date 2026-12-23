@@ -18,6 +18,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/CNAME");
+  // The 40C3 talk (danaetapia.nl/fiat) is a finished HTML page: copy it as is.
+  eleventyConfig.ignores.add("src/fiat/**");
+  eleventyConfig.addPassthroughCopy("src/fiat");
   eleventyConfig.addPassthroughCopy({ "src/files": "/" });
 
   return {

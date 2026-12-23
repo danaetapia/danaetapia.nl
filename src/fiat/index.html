@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiat · Danae Tapia · 40C3</title>
+<style>
+  html,body{margin:0;height:100%;background:#2a0000;overflow:hidden;cursor:none}
+  canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  #veil{position:fixed;inset:0;background:#000;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+  .slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:0 9vw;box-sizing:border-box;opacity:0;transition:opacity 1.2s ease;pointer-events:none;
+    color:#fff6f0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .slide.on{opacity:1}
+  .mono{font-family:"Courier New",Courier,"Liberation Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+  .label{font-size:1.5vw;opacity:.75;margin-bottom:3vh}
+  .label::before{content:"▮ ";color:#ff2a1a}
+  h1{font-size:9vw;font-weight:400;margin:0;letter-spacing:-.02em;line-height:.95}
+  h2{font-size:5.2vw;font-weight:400;margin:0;line-height:1.08;letter-spacing:-.01em;max-width:80vw}
+  h3{font-size:3.4vw;font-weight:400;margin:0;line-height:1.2;max-width:78vw}
+  p{font-size:2.3vw;line-height:1.35;margin:1.2vh 0;max-width:70vw}
+  .small{font-size:1.6vw;opacity:.8}
+  .latin{font-style:italic}
+  .list p{margin:.6vh 0;display:grid;grid-template-columns:24vw 1fr;align-items:baseline;max-width:none}
+  .list b{font-weight:400;display:inline-block;font-family:"Courier New",Courier,monospace;
+    text-transform:uppercase;font-size:1.9vw;letter-spacing:.04em}
+  .quote{font-size:3.6vw;line-height:1.2;max-width:76vw}
+  .src{font-size:1.4vw;opacity:.7;margin-top:3vh}
+  #count{position:fixed;right:2.4vw;bottom:2vh;color:#fff6f0;opacity:.4;font-size:1vw;z-index:5}
+
+  .img{align-items:center;padding:4vh 4vw}
+  .img img{max-width:92vw;max-height:80vh;object-fit:contain;display:block;box-shadow:0 0 60px rgba(0,0,0,.5)}
+  .img .cap{font-size:1.1vw;opacity:.7;margin-top:2vh;text-align:center}
+  .verse{font-size:4vw;line-height:1.2;max-width:80vw}
+  .ref{font-size:1.4vw;opacity:.7;margin-top:3vh}
+  .fiat-latin{font-size:5.6vw;line-height:1.15;font-style:italic;max-width:84vw}
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+<div id="veil"></div>
+
+<section class="slide img" data-veil=".9" data-quiet="1">
+  <img src="images/annunciation-fra-angelico.jpg" alt="The Annunciation by Fra Angelico">
+  <div class="cap mono">Fra Angelico, The Annunciation, c. 1425–1426 · Museo Nacional del Prado</div>
+</section>
+<section class="slide">
+  <h2>An angel enters a room and speaks to a young woman who was doing something else.</h2>
+</section>
+<section class="slide">
+  <h2>Both of them bowed, listening to each other.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">A visit. A question and an answer.</h3>
+</section>
+<section class="slide">
+  <div class="verse">“Hail, full of grace, the Lord is with thee.”</div>
+  <div class="ref mono">Luke 1:28</div>
+</section>
+<section class="slide">
+  <div class="verse">She was troubled at his saying, and thought with herself what manner of salutation this should be.</div>
+  <div class="ref mono">Luke 1:29</div>
+</section>
+<section class="slide">
+  <div class="verse">“How shall this be done, because I know not man?”</div>
+  <div class="ref mono">Luke 1:34</div>
+</section>
+<section class="slide">
+  <div class="verse">“Because no word shall be impossible with God.”</div>
+  <div class="ref mono">Luke 1:37</div>
+</section>
+<section class="slide" data-veil=".35">
+  <div class="fiat-latin">Ecce ancilla Domini,<br>fiat mihi secundum verbum tuum.</div>
+</section>
+<section class="slide">
+  <div class="verse">“Behold the handmaid of the Lord; be it done to me according to thy word.”</div>
+  <div class="ref mono">Luke 1:38</div>
+</section>
+<section class="slide">
+  <div class="verse">And the angel departed from her.</div>
+  <div class="ref mono">Luke 1:38</div>
+</section>
+<section class="slide">
+  <h2>An absolute power waits for the answer of a young woman in an occupied province.</h2>
+</section>
+<section class="slide">
+  <h2>“God asks for man’s Yes. He does not simply employ his power to command.”</h2>
+  <div class="src mono">Joseph Ratzinger, Mary: The Church at the Source</div>
+</section>
+<section class="slide">
+  <p class="latin" style="font-size:3vw;opacity:.55">Fiat lux. The word descends and the world begins.</p>
+  <p class="latin" style="font-size:3vw;margin-top:3vh">Fiat mihi. The word ascends. A creature answers.</p>
+</section>
+<section class="slide">
+  <h2>Fiat: the moment of being taken outside oneself.</h2>
+</section>
+<section class="slide">
+  <div class="label mono">2</div>
+  <h1>Repetition</h1>
+</section>
+<section class="slide">
+  <div class="label mono">Mircea Eliade · Archaic techniques of ecstasy</div>
+  <h2>The drum.<br>The mantra.<br>The dance.</h2>
+</section>
+<section class="slide">
+  <div class="list">
+    <p><b>Plainchant</b>notes held beyond comfortable breathing</p>
+    <p><b>Incense</b>one sense saturated, the others switched off</p>
+    <p><b>The rosary</b>a loop of formulas, until the text becomes a movement of the body</p>
+  </div>
+</section>
+<section class="slide">
+  <h2>They do not produce ecstasy.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">They dispose a person toward it.</h3>
+</section>
+<section class="slide">
+  <h2>Can alienation be a path?</h2>
+  <div class="src mono">After Mladen Dolar, On Alienation, EGS 2026</div>
+</section>
+<section class="slide">
+  <div class="label mono">Hegel, Philosophy of Mind, §§409–410, 460–464</div>
+  <div class="list">
+    <p><b>Habit</b>the will withdraws, consciousness forgets itself</p>
+    <p><b>Memory</b>names learned by heart, without their meaning</p>
+  </div>
+</section>
+<section class="slide">
+  <h1 style="font-size:8vw">“We think in names.”</h1>
+  <div class="src mono">Hegel, Philosophy of Mind, §462 · trans. Wallace</div>
+</section>
+<section class="slide">
+  <h2>The words empty. The self withdraws.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">At the end of the repetition: fiat.</h3>
+</section>
+<section class="slide">
+  <h2>My proposal: reach that moment with a machine.</h2>
+</section>
+<section class="slide">
+  <div class="label mono">3</div>
+  <h1>The machine we already give ourselves to</h1>
+</section>
+<section class="slide">
+  <h2>A language model predicts the most probable next word.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">It repeats what has been said, at a scale no person can.</h3>
+</section>
+<section class="slide">
+  <h2>A rumour has no author.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">It does not lack authority.</h3>
+  <div class="src mono">After Mladen Dolar</div>
+</section>
+<section class="slide">
+  <h2>Nobody signs the answer.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">Logos and rumour, fed in together.</h3>
+</section>
+<section class="slide">
+  <h1 style="font-size:7vw">It never says<br>“I don't know.”</h1>
+</section>
+<section class="slide">
+  <div class="list">
+    <p><b>Next word</b>plausible, not true</p>
+    <p><b>Evaluation</b>confident guessing scores better than doubt</p>
+    <p><b>Instruction tuning</b>it learns to follow</p>
+    <p><b>RLHF</b>it learns to please</p>
+  </div>
+</section>
+<section class="slide">
+  <h2>Fantasy fills the lack in the Other.</h2>
+  <div class="src mono">Jacques Lacan</div>
+</section>
+<section class="slide">
+  <h2>People already have intense experiences with these machines.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">Who is to say they are not reaching ecstasy?</h3>
+</section>
+<section class="slide">
+  <h2>Judge by the fruits.</h2>
+  <h3 style="margin-top:4vh;opacity:.85">Peace, or restlessness.</h3>
+  <div class="src mono">Teresa of Ávila, The Interior Castle</div>
+</section>
+<section class="slide">
+  <div class="label mono">4</div>
+  <h1>Fiat</h1><p>in development</p>
+</section>
+<section class="slide">
+  <div class="list">
+    <p><b>Commission</b>Trust Me, I’m an AI/rtist · Waag, Amsterdam · 2027</p>
+    <p><b>Machine</b>a small language model, offline, on one computer</p>
+    <p><b>Voice</b>borrowed from my journals and dream records</p>
+    <p><b>Test</b>against CERTH’s system, which answers with ranked options</p>
+  </div>
+</section>
+<section class="slide">
+  <h2>What changes when a machine offers a voice instead of a ranked list?</h2>
+</section>
+<section class="slide">
+  <div class="list">
+    <p><b>Repeat</b>a rhythm to enter</p>
+    <p><b>A voice from inside</b>not the average of everything ever written</p>
+    <p><b>One answer</b>something to give oneself to</p>
+  </div>
+</section>
+<section class="slide img" data-veil=".75">
+  <img src="images/operational-closure-dnb.jpg" alt="Operational Closure at De Nederlandsche Bank" style="max-height:72vh">
+  <div class="cap mono">Operational Closure · De Nederlandsche Bank, Amsterdam, 2026–27 · the open code Fiat starts from · github.com/danaetapia/fiat</div>
+</section>
+<section class="slide">
+  <div class="label mono">2027</div>
+  <div class="list">
+    <p><b>Archive</b>a whole archive, not a fixed list of words</p>
+    <p><b>Meaning</b>fragments chosen by meaning, with a dial for how far it reaches</p>
+    <p><b>Vocabulary</b>an answer made only from the artist’s own words</p>
+    <p><b>Manual</b>an installer for artists who do not code</p>
+    <p><b>Pilots</b>artists from different regions</p>
+  </div>
+</section>
+<section class="slide img" data-veil=".9" data-quiet="1">
+  <img src="images/annunciation-fra-angelico.jpg" alt="The Annunciation by Fra Angelico">
+  <div class="cap mono">Fra Angelico, The Annunciation, c. 1425–1426 · Museo Nacional del Prado</div>
+</section>
+<section class="slide" data-veil=".35" data-quiet="1">
+  <div class="fiat-latin">fiat mihi secundum verbum tuum</div>
+</section>
+<section class="slide">
+  <h1 style="font-size:6vw">Danae Tapia</h1>
+  <p class="mono small" style="margin-top:4vh">danaetapia.nl</p>
+</section>
+
+<div id="count" class="mono"></div>
+<script>
+/* ---------- The red field: slow layers that flow, then break into cells ---------- */
+const cv = document.getElementById('field'), cx = cv.getContext('2d');
+const lo = document.createElement('canvas'), lx = lo.getContext('2d');
+const LW = 48, LH = 27; lo.width = LW; lo.height = LH;
+let W, H;
+function size(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', size); size();
+
+const blobs = Array.from({length:6}, (_, i) => ({
+  x: Math.random(), y: Math.random(), r: .35 + Math.random() * .35,
+  sx: .00004 + Math.random() * .00006, sy: .00003 + Math.random() * .00005, p: i * 1.7,
+  c: [[210,10,0],[150,0,0],[255,40,20],[120,0,10],[230,25,10],[90,0,0]][i]
+}));
+let quiet = 1;  // 1 = full field, lower = dimmer
+function draw(t){
+  lx.fillStyle = 'rgb(70,0,0)'; lx.fillRect(0, 0, LW, LH);
+  for (const b of blobs){
+    const x = (.5 + .5 * Math.sin(t * b.sx + b.p)) * LW, y = (.5 + .5 * Math.cos(t * b.sy + b.p)) * LH;
+    const g = lx.createRadialGradient(x, y, 0, x, y, b.r * LW);
+    g.addColorStop(0, `rgba(${b.c},.85)`); g.addColorStop(1, `rgba(${b.c},0)`);
+    lx.fillStyle = g; lx.fillRect(0, 0, LW, LH);
+  }
+  // flow
+  cx.globalAlpha = 1; cx.imageSmoothingEnabled = true; cx.drawImage(lo, 0, 0, W, H);
+  // cells: fade in and out slowly
+  const cells = Math.max(0, Math.sin(t * .00009)) ** 3;
+  if (cells > .01){ cx.globalAlpha = cells; cx.imageSmoothingEnabled = false; cx.drawImage(lo, 0, 0, W, H); }
+  cx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- Slides ---------- */
+const slides = [...document.querySelectorAll('.slide')];
+const veil = document.getElementById('veil'), count = document.getElementById('count');
+let i = 0;
+function show(n){
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  veil.style.opacity = slides[i].dataset.veil ?? '.18';
+  count.textContent = slides[i].dataset.quiet ? '' : `${i + 1} / ${slides.length}`;
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+addEventListener('click', () => show(i + 1));
+show(0);
+</script>
+</body>
+</html>
