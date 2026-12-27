@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fiat · demo 3</title>
+<style>
+  @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+  @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:none}
+  #field{position:fixed;left:62vw;top:13vh;width:30vw;height:74vh;display:block;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);
+    mask-composite:intersect}
+  .slide{position:fixed;left:8vw;top:0;bottom:0;width:48vw;display:flex;flex-direction:column;justify-content:center;
+    color:#f4efe8;font-family:"Source Serif 4",Georgia,serif}
+  .mono{font-family:"Courier New",Courier,"Liberation Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+  .label{font-size:1.25vw;opacity:.75;margin-bottom:4vh}
+  .label::before{content:"▮ ";color:#e30613}
+  .line{font-size:3.6vw;line-height:1.2;margin:0;letter-spacing:-.005em}
+  .line.small{font-size:2.3vw;line-height:1.35;opacity:.72;margin-top:3vh}
+  .fade{opacity:0;transition:opacity 1.2s ease}
+  .fade.on{opacity:1}
+  .late.on{transition-delay:1.1s}
+  #foot{position:fixed;left:8vw;bottom:5vh;font-size:1vw;opacity:.45;color:#f4efe8}
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+
+<section class="slide">
+  <div class="label mono fade">1 · Why believe the screen?</div>
+  <p class="line fade">Usually, the screen is right.</p>
+  <p class="line small fade late">Arguing with it is exhausting.<br>Obeying it feels good.</p>
+</section>
+<div id="foot" class="mono">Danae Tapia · Fiat · 40C3</div>
+
+<script>
+/* A single colour field: soft red layers that breathe; press M to see it break into cells */
+const cv = document.getElementById('field'), cx = cv.getContext('2d');
+const lo = document.createElement('canvas'), lx = lo.getContext('2d');
+const LW = 18, LH = 44; lo.width = LW; lo.height = LH;
+function size(){ cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; }
+addEventListener('resize', size); size();
+const blobs = Array.from({length:5}, (_, i) => ({
+  r: .5 + Math.random() * .4, sx: .00005 + Math.random() * .00006, sy: .00003 + Math.random() * .00004, p: i * 1.7,
+  c: [[200,8,0],[140,0,0],[240,30,15],[110,0,8],[220,20,6]][i]
+}));
+let cells = false, clock = 0, last = 0, step = 0;
+function paint(t){
+  lx.fillStyle = 'rgb(80,0,0)'; lx.fillRect(0, 0, LW, LH);
+  for (const b of blobs){
+    const x = (.5 + .5 * Math.sin(t * b.sx + b.p)) * LW, y = (.5 + .5 * Math.cos(t * b.sy + b.p)) * LH;
+    const g = lx.createRadialGradient(x, y, 0, x, y, b.r * LH);
+    g.addColorStop(0, `rgba(${b.c},.9)`); g.addColorStop(1, `rgba(${b.c},0)`);
+    lx.fillStyle = g; lx.fillRect(0, 0, LW, LH);
+  }
+}
+function frame(now){
+  const dt = Math.min(64, now - (last || now)); last = now;
+  clock += dt * (cells ? 2.2 : 1);
+  if (!cells || now - step > 400){
+    step = now; paint(clock);
+    if (cells){   // in the mechanical state, few hard levels of red
+      const d = lx.getImageData(0, 0, LW, LH);
+      let lo2 = 255, hi = 0; for (let k = 0; k < d.data.length; k += 4){ lo2 = Math.min(lo2, d.data[k]); hi = Math.max(hi, d.data[k]); }
+      for (let k = 0; k < d.data.length; k += 4){ const n = (d.data[k] - lo2) / Math.max(1, hi - lo2); const v = .35 + .65 * Math.round(n * 3) / 3; d.data[k] = 235 * v; d.data[k+1] = 16 * v; d.data[k+2] = 8 * v; }
+      lx.putImageData(d, 0, 0);
+    }
+  }
+  cx.imageSmoothingEnabled = !cells;
+  cx.drawImage(lo, 0, 0, cv.width, cv.height);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setTimeout(() => document.querySelectorAll('.fade').forEach(e => e.classList.add('on')), 300);
+addEventListener('keydown', e => {
+  if (e.key === 'm' || e.key === 'M') cells = !cells;
+  if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+</script>
+</body>
+</html>
