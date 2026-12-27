@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fiat · demo 4</title>
+<style>
+  @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+  @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+  html,body{margin:0;height:100%;overflow:hidden;cursor:none;background:#000;transition:background-color 1.6s ease}
+  body.paper{background:#fff}
+  .mono{font-family:"Courier New",Courier,"Liberation Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+
+  /* slides: a straight cut by default */
+  .slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:0 12vw;box-sizing:border-box;opacity:0;pointer-events:none;z-index:2;
+    color:#f4efe8;font-family:"Source Serif 4",Georgia,serif}
+  .slide.on{opacity:1}
+  .slide.dissolve{transition:opacity 2.6s ease}
+  .label{position:fixed;top:5vh;left:0;right:0;font-size:1.4vw;opacity:.6}
+  .label::before{content:"▮ ";color:#e30613}
+  .note{position:fixed;bottom:4vh;left:0;right:0;font-size:1.1vw;opacity:.35}
+  .line{font-size:3.6vw;line-height:1.25;max-width:76vw;margin:0}
+  .line.small{font-size:2.4vw;opacity:.8;margin-top:3vh}
+  .line i{font-style:italic}
+  .src{font-size:1.4vw;opacity:.6;margin-top:4vh}
+  .stage{opacity:0;transition:opacity 1.4s ease}
+  .slide.on .stage{opacity:1}
+  .slide.on .stage.late{transition-delay:1.3s}
+
+  /* 1 · standby light */
+  #standby{position:fixed;right:5vw;bottom:5vh;width:.9vw;height:.9vw;border-radius:50%;background:#e30613;z-index:3;
+    opacity:0;box-shadow:0 0 1.2vw #e30613;transition:opacity .6s}
+  body.s-standby #standby{animation:standby 3.2s ease-in-out infinite}
+  @keyframes standby{0%,100%{opacity:.15}50%{opacity:1}}
+
+  /* 2 · repetition: rows of the same word, moving in steps */
+  #rows{position:fixed;inset:0;z-index:1;overflow:hidden;opacity:0;font-family:"Courier New",Courier,monospace;
+    font-size:2.2vw;line-height:2.6vw;color:#f4efe8;white-space:nowrap;transition:opacity 1s}
+  body.s-rows #rows{opacity:.09}
+  body.s-rows.dense #rows{opacity:.16}
+  #rows{-webkit-mask-image:radial-gradient(ellipse 48% 30% at 50% 50%,transparent 70%,#000 100%);mask-image:radial-gradient(ellipse 48% 30% at 50% 50%,transparent 70%,#000 100%)}
+  #rows div{will-change:transform}
+
+  /* 3 · ecstasy: the red rises and takes the screen */
+  #flood{position:fixed;left:0;right:0;bottom:0;height:0;z-index:1;opacity:0;transition:height 3.2s cubic-bezier(.6,0,.2,1)}
+  #flood canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #flood::before{content:"";position:absolute;left:0;right:0;top:-12vh;height:12vh;background:linear-gradient(to top,#c8100c,transparent);z-index:1}
+  body.s-flood #flood{height:100vh;opacity:1}
+  body.s-flood .slide.on{color:#140000}
+
+  /* 4 · details of the painting, dissolving into the black */
+  .detail{position:fixed;top:0;bottom:0;right:0;width:62vw;background-size:cover;background-position:center;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse 50% 52% at 55% 50%,#000 40%,transparent 100%);
+            mask-image:radial-gradient(ellipse 50% 52% at 55% 50%,#000 40%,transparent 100%);
+    transform:scale(1);transition:transform 30s linear}
+  .slide.on .detail{transform:scale(1.07)}
+  .slide.split{align-items:flex-start;text-align:left;padding:0 0 0 8vw}
+  .slide.split .line{max-width:42vw;position:relative;z-index:1}
+
+  /* 5 · works: dark photo fades into black; white work turns the room into paper */
+  .work{position:fixed;inset:-4vh 0 0;background-size:contain;background-repeat:no-repeat;background-position:center;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse 24% 46% at 50% 48%,#000 45%,transparent 100%);
+            mask-image:radial-gradient(ellipse 24% 46% at 50% 48%,#000 45%,transparent 100%)}
+  .slide.paper{color:#111}
+  .slide.paper .label,.slide.paper .note{color:#111}
+  .paperwork{position:fixed;inset:6vh 10vw 14vh;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .caption{position:fixed;bottom:8vh;left:0;right:0;font-size:1.3vw;opacity:.6}
+
+  /* 5 · cells that move on their own */
+  #own{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;image-rendering:pixelated;opacity:0;transition:opacity 1.5s}
+  body.s-own #own{opacity:1}
+</style>
+</head>
+<body>
+<div id="standby"></div>
+<div id="rows"></div>
+<div id="flood"><canvas id="fl"></canvas></div>
+<canvas id="own"></canvas>
+
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line stage">Usually, the screen is right.</p>
+  <div class="note mono">demo · section 1: a standby light, bottom right. The screen is watching.</div>
+</section>
+
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line">Arguing with it is exhausting.<br>Obeying it feels good.</p>
+  <div class="note mono">demo · a quiet slide: straight cut, nothing moves</div>
+</section>
+
+<section class="slide" data-s="rows">
+  <div class="label mono">2 · Automate until the mind is free</div>
+  <p class="line stage">“We think in names.”</p>
+  <div class="src mono stage late">Hegel, Philosophy of Mind, §462</div>
+  <div class="note mono">demo · section 2: the same word, repeated, moving in mechanical steps</div>
+</section>
+
+<section class="slide" data-s="rows dense">
+  <div class="label mono">2 · Automate until the mind is free</div>
+  <p class="line stage">“The mind is estranged in itself, and its action is like machinery.”</p>
+  <div class="src mono stage late">Hegel, Philosophy of Mind, §463</div>
+  <div class="note mono">demo · the rows get denser as the section goes on</div>
+</section>
+
+<section class="slide" data-s="flood">
+  <div class="label mono">3 · Ecstasy</div>
+  <p class="line stage late">Standing outside oneself.</p>
+  <div class="note mono">demo · section 3: the only time red takes the whole screen</div>
+</section>
+
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-angel.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage late">An angel enters a room.</p>
+  <div class="note mono">demo · section 4: no animation. Slow dissolves, details of the painting fading into black</div>
+</section>
+
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-mary.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage late">“How shall this be done?”</p>
+  <div class="src mono stage late">Luke 1:34</div>
+</section>
+
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-hands.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage late"><i>Ecce ancilla Domini, fiat mihi secundum verbum tuum.</i></p>
+</section>
+
+<section class="slide">
+  <div class="work" style="background-image:url(images/operational-closure-dnb.jpg)"></div>
+  <div class="label mono">5 · An autonomous other</div>
+  <div class="caption mono">Operational Closure · De Nederlandsche Bank · 2026</div>
+  <div class="note mono">demo · a dark photo dissolving into the black, no frame</div>
+</section>
+
+<section class="slide paper dissolve" data-s="paper">
+  <div class="paperwork" style="background-image:url(images/dream-oracle.jpg)"></div>
+  <div class="label mono">5 · An autonomous other</div>
+  <div class="caption mono">Dream Oracle · 2021</div>
+  <div class="note mono">demo · a work on white: the room turns into paper instead of boxing it</div>
+</section>
+
+<section class="slide" data-s="own">
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line stage">I don’t need it to have a mind.<br>I need it to be other than me.</p>
+  <div class="note mono">demo · the cells come back, on their own rhythm, not on my keys</div>
+</section>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let i = 0;
+
+/* 2 · rows of “lion” */
+const rows = document.getElementById('rows');
+const word = 'lion ';
+for (let r = 0; r < 40; r++){ const d = document.createElement('div'); d.textContent = word.repeat(60); d.dataset.k = 0; d.dataset.v = 1 + r % 3; rows.appendChild(d); }
+setInterval(() => {
+  if (!document.body.classList.contains('s-rows')) return;
+  [...rows.children].forEach((d, r) => {
+    if (r % 2 === Math.floor(Date.now() / 700) % 2){ d.dataset.k = (+d.dataset.k + +d.dataset.v) % 30; d.style.transform = `translateX(-${d.dataset.k * 5}ch)`; }
+  });
+}, 700);
+
+/* 3 · the red field that rises */
+const fl = document.getElementById('fl'), fx = fl.getContext('2d');
+const FW = 48, FH = 27; fl.width = FW; fl.height = FH;
+const blobs = Array.from({length:6}, (_, k) => ({ r:.25 + Math.random()*.3, sx:.00007 + Math.random()*.0001, sy:.00005 + Math.random()*.00008, p:k*1.7 }));
+function field(t, ctx, W, H){
+  const img = ctx.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    let v = 0;
+    for (const b of blobs){ const bx = (.5 + .5*Math.sin(t*b.sx + b.p))*W, by = (.5 + .5*Math.cos(t*b.sy + b.p))*H; v += Math.max(0, 1 - Math.hypot((x-bx)/W, (y-by)/H)/b.r); }
+    v = Math.min(1, v*.6); const o = (y*W + x)*4;
+    img.data[o] = 200 + 40*v; img.data[o+1] = 10 + 14*v; img.data[o+2] = 8 + 6*v; img.data[o+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* 5 · cells on their own clock: irregular steps, a cluster that wanders */
+const own = document.getElementById('own'), ox = own.getContext('2d');
+const OW = 64, OH = 36; own.width = OW; own.height = OH;
+let agent = {x:.72, y:.7, dx:.01, dy:-.006, size:.16}, nextStep = 0;
+function stepOwn(now){
+  if (now < nextStep) return;
+  nextStep = now + 120 + Math.random() * (Math.random() < .2 ? 2200 : 500);   // its own tempo
+  if (Math.random() < .25){ agent.dx = (Math.random() - .5) * .04; agent.dy = (Math.random() - .5) * .03; }
+  agent.size = Math.min(.24, Math.max(.08, agent.size + (Math.random() - .5) * .03));
+  agent.x = Math.min(.92, Math.max(.08, agent.x + agent.dx)); agent.y = Math.min(.9, Math.max(.1, agent.y + agent.dy));
+  ox.clearRect(0, 0, OW, OH);
+  for (let y = 0; y < OH; y++) for (let x = 0; x < OW; x++){
+    const d = Math.hypot((x/OW - agent.x) * 1.78, y/OH - agent.y) / agent.size + (Math.random() - .5) * .5;
+    if (d < 1){ const lvl = d < .4 ? 1 : d < .7 ? .7 : .45; ox.fillStyle = `rgb(${Math.round(235*lvl)},${Math.round(16*lvl)},${Math.round(8*lvl)})`; ox.fillRect(x, y, 1, 1); }
+  }
+}
+
+function loop(now){
+  if (document.body.classList.contains('s-flood')) field(now, fx, FW, FH);
+  if (document.body.classList.contains('s-own')) stepOwn(now);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function show(n){
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  const st = (slides[i].dataset.s || '').split(' ').filter(Boolean);
+  document.body.className = st.map(x => x === 'dense' ? 'dense' : 's-' + x).join(' ') + (st.includes('paper') ? ' paper' : '');
+  if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+}
+document.addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); show(i - 1); }
+  else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+document.addEventListener('click', () => show(i + 1));
+show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
