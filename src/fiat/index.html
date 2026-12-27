@@ -82,6 +82,16 @@
   #own{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;image-rendering:pixelated;opacity:0;transition:opacity 1.5s}
   body.s-own #own{opacity:1}
 
+  /* last slide: name on the left, bibliography on the right */
+  .slide.end{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;padding:0 8vw;gap:6vw}
+  .end-name{flex:0 0 30vw}
+  .end-name .src{margin-top:3vh}
+  .biblio{flex:1;max-width:46vw;border-left:1px solid rgba(244,239,232,.25);padding-left:3.5vw}
+  .biblio .head{font-size:1.1vw;opacity:.6;margin:0 0 1.2vh}
+  .biblio .head::before{content:"▮ ";color:#e30613}
+  .biblio .head:not(:first-child){margin-top:3.2vh}
+  .biblio p{font-size:1.15vw;line-height:1.38;margin:0 0 .7vh;opacity:.88;padding-left:1.6vw;text-indent:-1.6vw}
+
   /* C: plain mode, no effects */
   body.hc #standby,body.hc #rows,body.hc #flood,body.hc #own{display:none}
   body.hc .slide.on{color:#f4efe8}
@@ -330,9 +340,29 @@
 <section class="slide dissolve" data-quiet="1">
   <p class="line latin stage" style="font-size:3.4vw">fiat mihi secundum verbum tuum</p>
 </section>
-<section class="slide dissolve">
-  <h1 class="title" style="font-size:4.4vw">Danae Tapia</h1>
-  <p class="src mono">danaetapia.nl</p>
+<section class="slide dissolve end">
+  <div class="end-name">
+    <h1 class="title" style="font-size:4.4vw">Danae Tapia</h1>
+    <p class="src mono">danaetapia.nl</p>
+    <p class="src mono" style="margin-top:1.4vh">github.com/danaetapia/fiat</p>
+  </div>
+  <div class="biblio">
+    <div class="mono head">Texts</div>
+    <p>Hegel, G.W.F. <i>Philosophy of Mind</i>, §§462–463. Trans. William Wallace. Oxford: Clarendon Press, 1894.</p>
+    <p>Dolar, Mladen. <i>Rumors</i>. Cambridge: Polity, 2024.</p>
+    <p>Dolar, Mladen. <i>On Alienation</i>. Seminar, European Graduate School, Valletta, 2026.</p>
+    <p>Deleuze, Gilles. <i>Coldness and Cruelty</i>. Trans. Jean McNeil. New York: Zone Books, 1989.</p>
+    <p>Eliade, Mircea. <i>Shamanism: Archaic Techniques of Ecstasy</i>. Trans. Willard R. Trask. Princeton University Press, 1964.</p>
+    <p>Varela, Francisco J. <i>Principles of Biological Autonomy</i>. New York: North Holland, 1979.</p>
+    <p>Fosse, Jon.</p>
+    <p><i>The Gospel of Luke</i> 1:26–38. Vulgate; Douay-Rheims translation.</p>
+    <p>Fra Angelico. <i>The Annunciation</i>, c. 1425–1426. Museo Nacional del Prado, Madrid.</p>
+    <div class="mono head">Works</div>
+    <p><i>Dream Oracle</i>, 2021. Generative web oracle.</p>
+    <p><i>Dear Diary</i>, 2024. Automated journal. Rijksakademie, Amsterdam.</p>
+    <p><i>Operational Closure</i>, 2026–27. De Nederlandsche Bank, Amsterdam.</p>
+    <p><i>Fiat</i>, in development. Trust Me, I’m an AI/rtist, Waag, Amsterdam, 2027.</p>
+  </div>
 </section>
 
 <div id="count" class="mono"></div>
