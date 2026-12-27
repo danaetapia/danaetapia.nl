@@ -30,7 +30,7 @@
   .slide.on .stage{opacity:1}
   .slide.on .stage.late{transition-delay:1.3s}
   .list{text-align:left}
-  .list p{font-size:2vw;line-height:1.35;margin:.9vh 0;display:grid;grid-template-columns:19vw 1fr;align-items:baseline;max-width:66vw}
+  .list p{font-size:2vw;line-height:1.35;margin:.9vh 0;display:grid;grid-template-columns:19vw 1fr;align-items:baseline;max-width:78vw}
   .list b{font-weight:400;font-family:"Courier New",Courier,monospace;text-transform:uppercase;font-size:1.4vw;letter-spacing:.06em;opacity:.7}
   #count{position:fixed;left:2.4vw;bottom:2vh;color:#f4efe8;opacity:.3;font-size:.9vw;z-index:5}
   body.paper #count{color:#111}
@@ -262,9 +262,10 @@
 <section class="slide">
   <div class="label mono">5 · An autonomous other</div>
   <div class="list">
-    <p><b>Symbolic</b>rules I wrote, every answer already in my code</p>
-    <p><b>Connectionist</b>a model nobody wrote, trained on more text than anyone can read</p>
+    <p><b>Symbolic</b>thinking as rules applied to symbols: if this, then that</p>
+    <p><b>Connectionist</b>thinking as patterns that emerge in a network trained on data</p>
   </div>
+  <div class="src mono">After Francisco Varela · The Embodied Mind, 1991</div>
 </section>
 <section class="slide paper" data-s="paper">
   <div class="paperwork" style="background-image:url(images/dream-oracle.jpg)"></div>
@@ -276,20 +277,35 @@
   <div class="label mono">5 · An autonomous other</div>
   <div class="caption mono">Dear Diary · 2024 · automated journal, Rijksakademie, Amsterdam</div>
 </section>
-<section class="slide dissolve">
-  <div class="work" style="background-image:url(images/operational-closure-dnb.jpg)"></div>
-  <div class="label mono">5 · An autonomous other</div>
-  <div class="caption mono">Operational Closure · De Nederlandsche Bank, Amsterdam, 2026–27 · from oracles in JavaScript to a local language model</div>
-</section>
 <section class="slide">
   <div class="label mono">5 · An autonomous other</div>
   <p class="line">My earlier oracles were algorithms I wrote.</p>
   <p class="line small stage late">Every answer was already in my code.</p>
 </section>
+<section class="slide dissolve">
+  <div class="work" style="background-image:url(images/operational-closure-dnb.jpg)"></div>
+  <div class="label mono">5 · An autonomous other</div>
+  <div class="caption mono">Operational Closure · De Nederlandsche Bank, Amsterdam, 2026–27</div>
+</section>
+<section class="slide">
+  <div class="label mono">Operational Closure · how it works</div>
+  <div class="list">
+    <p><b>Wall</b>a two-word phrase composed from a lexicon of my journals</p>
+    <p><b>Model</b>Llama 3.1 8B through Ollama, offline, on one Mac mini</p>
+    <p><b>Reading</b>the model reads one word and returns nine values; its own words are never shown</p>
+    <p><b>Field</b>the values move the red field from hard cells to continuous flow</p>
+    <p><b>Code</b>open, GPL-3.0 · github.com/danaetapia/fiat</p>
+  </div>
+</section>
 <section class="slide" data-s="own">
   <div class="label mono">5 · An autonomous other</div>
-  <p class="line">Fiat runs on a model I did not write and cannot fully read.</p>
+  <p class="line">The model is something I did not write and cannot fully read.</p>
   <p class="line small stage late">I give up control over what it says.</p>
+</section>
+<section class="slide" data-s="own">
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line">The words are mine.</p>
+  <p class="line small stage late">The reading is not.</p>
 </section>
 <section class="slide" data-s="own">
   <div class="label mono">5 · An autonomous other</div>
@@ -302,28 +318,18 @@
   <p class="line small stage late">I need it to be other than me.</p>
 </section>
 <section class="slide">
-  <div class="label mono">Fiat · how it is built · prototype</div>
-  <div class="list">
-    <p><b>Model</b>a small open-weight language model, quantised</p>
-    <p><b>Serving</b>Ollama, on one consumer computer</p>
-    <p><b>Network</b>none: it runs offline</p>
-    <p><b>Memory</b>no logs, nothing kept between consultations</p>
-    <p><b>Corpus</b>my journals and dream records, which stay private</p>
-    <p><b>Image</b>a red field drawn in the browser, one HTML file</p>
-    <p><b>Code</b>open, GPL-3.0 · github.com/danaetapia/fiat</p>
-  </div>
+  <div class="label mono">Operational Closure · Fiat</div>
+  <p class="line">A journal is the most private archive an artist has.</p>
+  <p class="line small stage late">It never leaves the machine. No network, no account, no telemetry, no training on it.</p>
 </section>
 <section class="slide">
-  <div class="label mono">Fiat · how it is built · prototype</div>
-  <p class="line">Local. Offline. No logs. Open code.</p>
-  <p class="line small stage late">These are not aesthetic choices.<br>They come from public-interest technology.</p>
-</section>
-<section class="slide">
-  <div class="label mono">Fiat · in development</div>
+  <div class="label mono">Fiat · in development · 2027</div>
   <div class="list">
-    <p><b>Commission</b>Trust Me, I’m an AI/rtist · Waag, Amsterdam · 2027</p>
-    <p><b>Machine</b>a small language model, offline, on one computer</p>
-    <p><b>Voice</b>borrowed from my journals and dream records</p>
+    <p><b>Commission</b>Trust Me, I’m an AI/rtist · Waag, Amsterdam, with CERTH, Thessaloniki</p>
+    <p><b>Archive</b>a whole archive instead of a fixed lexicon</p>
+    <p><b>Reading</b>fragments chosen by meaning, with a dial for how far the oracle reaches</p>
+    <p><b>Answer</b>written only from my own vocabulary</p>
+    <p><b>Showing</b>Amsterdam and Thessaloniki, dates to be confirmed</p>
     <p><b>Question</b>what changes when a machine offers a voice instead of a ranked list?</p>
   </div>
 </section>
@@ -348,6 +354,7 @@
     <p>Deleuze, Gilles. <i>Coldness and Cruelty</i>. Trans. Jean McNeil. New York: Zone Books, 1989.</p>
     <p>Eliade, Mircea. <i>Shamanism: Archaic Techniques of Ecstasy</i>. Trans. Willard R. Trask. Princeton University Press, 1964.</p>
     <p>Varela, Francisco J. <i>Principles of Biological Autonomy</i>. New York: North Holland, 1979.</p>
+    <p>Varela, Francisco J., Evan Thompson and Eleanor Rosch. <i>The Embodied Mind</i>. Cambridge, MA: MIT Press, 1991.</p>
     <p>Fosse, Jon, and Eskil Skjeldal. <i>Misterio y fe: Una conversación con el teólogo Eskil Skjeldal</i>. Barcelona: Debate, 2025.</p>
     <p><i>The Gospel of Luke</i> 1:26–38. Vulgate; Douay-Rheims translation.</p>
     <p>Fra Angelico. <i>The Annunciation</i>, c. 1425–1426. Museo Nacional del Prado, Madrid.</p>
