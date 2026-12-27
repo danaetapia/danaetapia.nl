@@ -5,209 +5,294 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiat: surrender between humans and machines · Danae Tapia · 40C3</title>
 <style>
-  html,body{margin:0;height:100%;background:#2a0000;overflow:hidden;cursor:none}
-  canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
-  #veil{position:fixed;inset:0;background:#000;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
-  .slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;
-    padding:0 9vw;box-sizing:border-box;opacity:0;transition:opacity 1.2s ease;pointer-events:none;
-    color:#fff6f0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .slide.on{opacity:1}
-  .mono{font-family:"Courier New",Courier,"Liberation Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
-  .label{font-size:1.9vw;opacity:.75;margin-bottom:3vh}
-  .label::before{content:"▮ ";color:#ff2a1a}
-  h1{font-size:9vw;font-weight:400;margin:0;letter-spacing:-.02em;line-height:.95}
-  h2{font-size:5.2vw;font-weight:400;margin:0;line-height:1.08;letter-spacing:-.01em;max-width:80vw}
-  h3{font-size:3.4vw;font-weight:400;margin:0;line-height:1.2;max-width:78vw}
-  p{font-size:2.3vw;line-height:1.35;margin:1.2vh 0;max-width:70vw}
-  .small{font-size:2vw;opacity:.8}
-  .latin{font-style:italic}
-  .list p{margin:.6vh 0;display:grid;grid-template-columns:24vw 1fr;align-items:baseline;max-width:none}
-  .list b{font-weight:400;display:inline-block;font-family:"Courier New",Courier,monospace;
-    text-transform:uppercase;font-size:1.9vw;letter-spacing:.04em}
-  .quote{font-size:3.6vw;line-height:1.2;max-width:76vw}
-  .src{font-size:1.8vw;opacity:.85;margin-top:3vh}
-  #count{position:fixed;right:2.4vw;bottom:2vh;color:#fff6f0;opacity:.4;font-size:1vw;z-index:5}
+  @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+  @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+  html,body{margin:0;height:100%;overflow:hidden;cursor:none;background:#000;transition:background-color 1.6s ease}
+  body.paper{background:#fff}
+  .mono{font-family:"Courier New",Courier,"Liberation Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 
-  .img{align-items:center;padding:4vh 4vw}
-  .img img{max-width:92vw;max-height:80vh;object-fit:contain;display:block;box-shadow:0 0 60px rgba(0,0,0,.5)}
-  .img .cap{font-size:1.5vw;opacity:.85;margin-top:2vh;text-align:center}
-  .verse{font-size:4vw;line-height:1.2;max-width:80vw}
-  .ref{font-size:1.8vw;opacity:.85;margin-top:3vh}
-  .fiat-latin{font-size:5.6vw;line-height:1.15;font-style:italic;max-width:84vw}
-  body.hc canvas{opacity:0}
-  body.hc{background:#000}
-  body.hc #veil{opacity:0 !important}
+  /* slides: a straight cut by default, a slow dissolve in the religious part */
+  .slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:0 12vw;box-sizing:border-box;opacity:0;pointer-events:none;z-index:2;
+    color:#f4efe8;font-family:"Source Serif 4",Georgia,serif}
+  .slide.on{opacity:1}
+  .slide.dissolve{transition:opacity 2.6s ease}
+  .label{position:fixed;top:5vh;left:0;right:0;font-size:1.3vw;opacity:.6}
+  .label::before{content:"▮ ";color:#e30613}
+  .title{font-size:5.6vw;line-height:1.05;margin:0;font-weight:400}
+  .section{font-size:4.4vw;line-height:1.1;margin:0;font-weight:400}
+  .line{font-size:3vw;line-height:1.28;max-width:72vw;margin:0}
+  .line.small{font-size:2vw;opacity:.8;margin-top:3vh}
+  .latin{font-style:italic}
+  .src{font-size:1.3vw;opacity:.6;margin-top:4vh}
+  .stage{opacity:0;transition:opacity 1.4s ease}
+  .slide.on .stage{opacity:1}
+  .slide.on .stage.late{transition-delay:1.3s}
+  .list{text-align:left}
+  .list p{font-size:2vw;line-height:1.35;margin:.9vh 0;display:grid;grid-template-columns:19vw 1fr;align-items:baseline;max-width:66vw}
+  .list b{font-weight:400;font-family:"Courier New",Courier,monospace;text-transform:uppercase;font-size:1.4vw;letter-spacing:.06em;opacity:.7}
+  #count{position:fixed;left:2.4vw;bottom:2vh;color:#f4efe8;opacity:.3;font-size:.9vw;z-index:5}
+  body.paper #count{color:#111}
+
+  /* 1 · standby light: the screen is watching */
+  #standby{position:fixed;right:5vw;bottom:5vh;width:.9vw;height:.9vw;border-radius:50%;background:#e30613;z-index:3;
+    opacity:0;box-shadow:0 0 1.2vw #e30613}
+  body.s-standby #standby{animation:standby 3.2s ease-in-out infinite}
+  @keyframes standby{0%,100%{opacity:.15}50%{opacity:1}}
+
+  /* 2 · repetition: the same word in rows, moving in mechanical steps */
+  #rows{position:fixed;inset:0;z-index:1;overflow:hidden;opacity:0;font-family:"Courier New",Courier,monospace;
+    font-size:2.2vw;line-height:2.6vw;color:#f4efe8;white-space:nowrap;transition:opacity 1s;
+    -webkit-mask-image:radial-gradient(ellipse 48% 30% at 50% 50%,transparent 70%,#000 100%);
+            mask-image:radial-gradient(ellipse 48% 30% at 50% 50%,transparent 70%,#000 100%)}
+  body.s-rows #rows{opacity:.09}
+  body.s-rows.dense #rows{opacity:.16}
+
+  /* 3 · ecstasy: the red rises and takes the screen */
+  #flood{position:fixed;left:0;right:0;bottom:0;height:0;z-index:1;opacity:0;transition:height 3.2s cubic-bezier(.6,0,.2,1),opacity .6s}
+  #flood canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #flood::before{content:"";position:absolute;left:0;right:0;top:-12vh;height:12vh;background:linear-gradient(to top,#c8100c,transparent)}
+  body.s-flood #flood{height:100vh;opacity:1}
+  body.s-flood .slide.on{color:#140000}
+
+  /* 4 · details of the painting, dissolving into the black */
+  .detail{position:fixed;top:0;bottom:0;right:0;width:62vw;background-size:cover;background-position:center;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse 50% 52% at 55% 50%,#000 40%,transparent 100%);
+            mask-image:radial-gradient(ellipse 50% 52% at 55% 50%,#000 40%,transparent 100%);
+    transform:scale(1);transition:transform 30s linear}
+  .slide.on .detail{transform:scale(1.07)}
+  .slide.split{align-items:flex-start;text-align:left;padding:0 0 0 8vw}
+  .slide.split .line,.slide.split .src{max-width:40vw;position:relative;z-index:1}
+  .whole{position:fixed;inset:0;background:url(images/annunciation-prado.jpg) center/contain no-repeat;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse 34% 60% at 50% 50%,#000 72%,transparent 100%);
+            mask-image:radial-gradient(ellipse 34% 60% at 50% 50%,#000 72%,transparent 100%)}
+
+  /* 5 · works: a dark photo fades into the black; a white work turns the room into paper */
+  .work{position:fixed;inset:-4vh 0 0;background-size:contain;background-repeat:no-repeat;background-position:center;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse 24% 46% at 50% 48%,#000 45%,transparent 100%);
+            mask-image:radial-gradient(ellipse 24% 46% at 50% 48%,#000 45%,transparent 100%)}
+  .slide.paper{color:#111}
+  .paperwork{position:fixed;inset:8vh 10vw 16vh;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .caption{position:fixed;bottom:8vh;left:0;right:0;font-size:1.2vw;opacity:.6}
+
+  /* 5 · cells that move on their own clock */
+  #own{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;image-rendering:pixelated;opacity:0;transition:opacity 1.5s}
+  body.s-own #own{opacity:1}
+
+  /* C: plain mode, no effects */
+  body.hc #standby,body.hc #rows,body.hc #flood,body.hc #own{display:none}
+  body.hc .slide.on{color:#f4efe8}
+  body.hc.paper .slide.on{color:#111}
 </style>
 </head>
 <body>
-<canvas id="field"></canvas>
-<div id="veil"></div>
+<div id="standby"></div>
+<div id="rows"></div>
+<div id="flood"><canvas id="fl"></canvas></div>
+<canvas id="own"></canvas>
 
 <section class="slide">
   <div class="label mono">40C3 · Hamburg · Art, Culture &amp; Beauty</div>
-  <h1>Fiat</h1>
-  <p>Surrender between humans and machines</p>
-  <p class="small mono" style="margin-top:6vh">Danae Tapia</p>
+  <h1 class="title">Fiat</h1>
+  <p class="line small">Surrender between humans and machines</p>
+  <p class="src mono">Danae Tapia</p>
 </section>
 <section class="slide">
   <div class="label mono">Danae Tapia</div>
-  <h2>Artist and researcher.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">Fifteen years in public-interest technology:<br>secure communication for activists,<br>public funding for open software.<br>Now I build oracles.</h3>
+  <p class="line">Artist and researcher.</p>
+  <p class="line small">Fifteen years in public-interest technology:<br>secure communication for activists,<br>public funding for open software.<br>Now I build oracles.</p>
   <div class="src mono">Riseup · ARTICLE 19 · NLnet · Digital Witchcraft · Rijksakademie · European Graduate School</div>
 </section>
-<section class="slide">
+
+<section class="slide" data-s="standby">
   <div class="label mono">1</div>
-  <h1>Why believe the screen?</h1>
+  <h2 class="section">Why believe the screen?</h2>
 </section>
-<section class="slide">
-  <h2>Usually, the screen is right.</h2>
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line stage">Usually, the screen is right.</p>
 </section>
-<section class="slide">
-  <h2>Arguing with it is exhausting.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">Obeying it feels good.</h3>
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line">Arguing with it is exhausting.</p>
+  <p class="line small stage late">Obeying it feels good.</p>
 </section>
-<section class="slide">
-  <h2>It frees up my mind for other things.</h2>
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line">It frees up my mind for other things.</p>
 </section>
-<section class="slide">
-  <h2>The last thing I want is a screen that scolds me.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">We get enough sermons all day.</h3>
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line">The last thing I want is a screen that scolds me.</p>
+  <p class="line small stage late">We get enough sermons all day.</p>
 </section>
-<section class="slide">
-  <h2>A rumour has no author.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">It does not lack authority.</h3>
-  <div class="src mono">After Mladen Dolar</div>
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line">A rumour has no author.</p>
+  <p class="line small stage late">It does not lack authority.</p>
+  <div class="src mono stage late">After Mladen Dolar</div>
 </section>
-<section class="slide">
-  <h2>And some people love to be told what to do.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">And to have a bad time.</h3>
-  <div class="src mono">Gilles Deleuze, Coldness and Cruelty</div>
+<section class="slide" data-s="standby">
+  <div class="label mono">1 · Why believe the screen?</div>
+  <p class="line">And some people love to be told what to do.</p>
+  <p class="line small stage late">And to have a bad time.</p>
+  <div class="src mono stage late">Gilles Deleuze, Coldness and Cruelty</div>
 </section>
-<section class="slide">
+
+<section class="slide" data-s="rows">
   <div class="label mono">2</div>
-  <h1>Automate until the mind is free</h1>
+  <h2 class="section">Automate until the mind is free</h2>
 </section>
-<section class="slide">
-  <div class="quote">“A composition is, as we know, not thoroughly conned by rote, until one attaches no meaning to the words.”</div>
-  <div class="src mono">Hegel, Philosophy of Mind, §463 · trans. Wallace</div>
+<section class="slide" data-s="rows">
+  <div class="label mono">2 · Automate until the mind is free</div>
+  <p class="line stage">“A composition is, as we know, not thoroughly conned by rote, until one attaches no meaning to the words.”</p>
+  <div class="src mono stage late">Hegel, Philosophy of Mind, §463 · trans. Wallace</div>
 </section>
-<section class="slide">
-  <h1 style="font-size:8vw">“We think in names.”</h1>
-  <div class="src mono">Hegel, Philosophy of Mind, §462 · trans. Wallace</div>
+<section class="slide" data-s="rows">
+  <div class="label mono">2 · Automate until the mind is free</div>
+  <p class="line stage" style="font-size:4.4vw">“We think in names.”</p>
+  <div class="src mono stage late">Hegel, Philosophy of Mind, §462 · trans. Wallace</div>
 </section>
-<section class="slide">
-  <div class="quote">“The mind is estranged in itself, and its action is like machinery.”</div>
-  <div class="src mono">Hegel, Philosophy of Mind, §463 · trans. Wallace</div>
+<section class="slide" data-s="rows dense">
+  <div class="label mono">2 · Automate until the mind is free</div>
+  <p class="line stage">“The mind is estranged in itself, and its action is like machinery.”</p>
+  <div class="src mono stage late">Hegel, Philosophy of Mind, §463 · trans. Wallace</div>
+</section>
+<section class="slide" data-s="rows dense">
+  <div class="label mono">2 · Automate until the mind is free</div>
+  <p class="line">Obeying the screen is a habit.</p>
+  <p class="line small stage late">It frees the mind. Free for what?</p>
+  <div class="src mono stage late">After Mladen Dolar, On Alienation, EGS 2026</div>
 </section>
 
 <section class="slide">
-  <h2>Obeying the screen is a habit.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">It frees the mind. Free for what?</h3>
-  <div class="src mono">After Mladen Dolar, On Alienation, EGS 2026</div>
-</section>
-<section class="slide">
   <div class="label mono">3</div>
-  <h1>Ecstasy</h1>
+  <h2 class="section">Ecstasy</h2>
 </section>
-<section class="slide">
-  <h2>Standing outside oneself.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">The same movement, whether it comes through love, prayer or making a work.</h3>
+<section class="slide" data-s="flood">
+  <div class="label mono">3 · Ecstasy</div>
+  <p class="line stage late">Standing outside oneself.</p>
+  <p class="line small stage late">The same movement, whether it comes through love, prayer or making a work.</p>
 </section>
-<section class="slide">
+
+<section class="slide dissolve">
   <div class="label mono">4</div>
-  <h1>Fiat</h1>
+  <h2 class="section">Fiat</h2>
 </section>
-<section class="slide img" data-veil=".9" data-quiet="1">
-  <img src="images/annunciation-fra-angelico.jpg" alt="The Annunciation by Fra Angelico">
-  <div class="cap mono">Fra Angelico, The Annunciation, c. 1425–1426 · Museo Nacional del Prado</div>
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-angel.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage late">An angel enters a room and speaks to a young woman who was doing something else.</p>
+  <div class="src mono stage late">Fra Angelico, The Annunciation, c. 1425–1426 · Prado</div>
 </section>
-<section class="slide">
-  <h2>An angel enters a room and speaks to a young woman who was doing something else.</h2>
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-angel.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage">“Hail, full of grace, the Lord is with thee.”</p>
+  <div class="src mono stage late">Luke 1:28</div>
 </section>
-<section class="slide">
-  <div class="verse">“Hail, full of grace, the Lord is with thee.”</div>
-  <div class="ref mono">Luke 1:28</div>
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-mary.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage late">She was troubled at his saying, and thought with herself what manner of salutation this should be.</p>
+  <div class="src mono stage late">Luke 1:29</div>
 </section>
-<section class="slide">
-  <div class="verse">She was troubled at his saying, and thought with herself what manner of salutation this should be.</div>
-  <div class="ref mono">Luke 1:29</div>
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-mary.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage">“How shall this be done, because I know not man?”</p>
+  <div class="src mono stage late">Luke 1:34</div>
 </section>
-<section class="slide">
-  <div class="verse">“How shall this be done, because I know not man?”</div>
-  <div class="ref mono">Luke 1:34</div>
+<section class="slide dissolve">
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage">“Because no word shall be impossible with God.”</p>
+  <div class="src mono stage late">Luke 1:37</div>
 </section>
-<section class="slide">
-  <div class="verse">“Because no word shall be impossible with God.”</div>
-  <div class="ref mono">Luke 1:37</div>
+<section class="slide split dissolve">
+  <div class="detail" style="background-image:url(images/fa-hands.jpg)"></div>
+  <div class="label mono">4 · Fiat</div>
+  <p class="line latin stage" style="font-size:2.9vw;white-space:nowrap">Ecce ancilla Domini,<br>fiat mihi secundum verbum tuum.</p>
+  <p class="line small stage late" style="max-width:40vw;position:relative;z-index:1">Behold the handmaid of the Lord; be it done to me according to thy word.</p>
+  <div class="src mono stage late">Luke 1:38 · Vulgate and Douay-Rheims</div>
 </section>
-<section class="slide" data-veil=".35">
-  <div class="fiat-latin">Ecce ancilla Domini,<br>fiat mihi secundum verbum tuum.</div>
-  <div class="verse" style="font-size:2.6vw;margin-top:5vh;opacity:.85">Behold the handmaid of the Lord; be it done to me according to thy word.</div>
-  <div class="ref mono">Luke 1:38 · Vulgate and Douay-Rheims</div>
+<section class="slide dissolve">
+  <div class="label mono">4 · Fiat</div>
+  <p class="line stage">And the angel departed from her.</p>
+  <div class="src mono stage late">Luke 1:38</div>
 </section>
-<section class="slide">
-  <div class="verse">And the angel departed from her.</div>
-  <div class="ref mono">Luke 1:38</div>
+<section class="slide dissolve">
+  <div class="label mono">4 · Fiat</div>
+  <p class="line">I create because I am vulnerable.</p>
+  <p class="line small stage late">My art shows that vulnerability to the world.</p>
+  <div class="src mono stage late">After Jon Fosse</div>
 </section>
-<section class="slide">
-  <h2>I create because I am vulnerable.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">My art shows that vulnerability to the world.</h3>
-  <div class="src mono">After Jon Fosse</div>
+<section class="slide dissolve">
+  <div class="label mono">4 · Fiat</div>
+  <p class="line">I am not the one in command.</p>
+  <p class="line small stage late">I surrender.</p>
 </section>
-<section class="slide">
-  <h2>I am not the one in command.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">I surrender.</h3>
+<section class="slide dissolve">
+  <div class="label mono">4 · Fiat</div>
+  <p class="line">The shaman dies, comes back to life,</p>
+  <p class="line small stage late">and returns to tell what happened.</p>
+  <div class="src mono stage late">Mircea Eliade, Shamanism: Archaic Techniques of Ecstasy</div>
 </section>
-<section class="slide">
-  <h2>The shaman dies, comes back to life,</h2>
-  <h3 style="margin-top:4vh;opacity:.85">and returns to tell what happened.</h3>
-  <div class="src mono">Mircea Eliade, Shamanism: Archaic Techniques of Ecstasy</div>
+<section class="slide dissolve">
+  <div class="label mono">4 · Fiat</div>
+  <p class="line">I return and tell it.</p>
+  <p class="line small stage late">To my friends. In a work of art.</p>
 </section>
-<section class="slide">
-  <h2>I return and tell it.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">To my friends. In a work of art.</h3>
-</section>
+
 <section class="slide">
   <div class="label mono">5</div>
-  <h1>An autonomous other</h1>
+  <h2 class="section">An autonomous other</h2>
 </section>
 <section class="slide">
-  <h2>Ecstasy happens in a dream.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">In an altered state of consciousness.</h3>
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line">Ecstasy happens in a dream.</p>
+  <p class="line small stage late">In an altered state of consciousness.</p>
 </section>
 <section class="slide">
+  <div class="label mono">5 · An autonomous other</div>
   <div class="list">
     <p><b>Symbolic</b>rules I wrote, every answer already in my code</p>
     <p><b>Connectionist</b>a model nobody wrote, trained on more text than anyone can read</p>
   </div>
 </section>
-<section class="slide img" data-veil=".75">
-  <img src="images/dream-oracle.jpg" alt="Dream Oracle" style="max-height:72vh">
-  <div class="cap mono">Dream Oracle · 2021 · generative web oracle in JavaScript, from a corpus of recorded dreams</div>
+<section class="slide paper dissolve" data-s="paper">
+  <div class="paperwork" style="background-image:url(images/dream-oracle.jpg)"></div>
+  <div class="label mono">5 · An autonomous other</div>
+  <div class="caption mono">Dream Oracle · 2021 · generative web oracle in JavaScript, from a corpus of recorded dreams</div>
 </section>
-<section class="slide img" data-veil=".75">
-  <img src="images/dear-diary.jpg" alt="Dear Diary" style="max-height:72vh">
-  <div class="cap mono">Dear Diary · 2024 · automated journal, Rijksakademie, Amsterdam</div>
+<section class="slide paper" data-s="paper">
+  <div class="paperwork" style="background-image:url(images/dear-diary.jpg)"></div>
+  <div class="label mono">5 · An autonomous other</div>
+  <div class="caption mono">Dear Diary · 2024 · automated journal, Rijksakademie, Amsterdam</div>
 </section>
-<section class="slide img" data-veil=".75">
-  <img src="images/operational-closure-dnb.jpg" alt="Operational Closure at De Nederlandsche Bank" style="max-height:72vh">
-  <div class="cap mono">Operational Closure · De Nederlandsche Bank, Amsterdam, 2026–27 · from oracles in JavaScript to a local language model</div>
-</section>
-<section class="slide">
-  <h2>My earlier oracles were algorithms I wrote.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">Every answer was already in my code.</h3>
-</section>
-<section class="slide">
-  <h2>Fiat runs on a model I did not write and cannot fully read.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">I give up control over what it says.</h3>
+<section class="slide dissolve">
+  <div class="work" style="background-image:url(images/operational-closure-dnb.jpg)"></div>
+  <div class="label mono">5 · An autonomous other</div>
+  <div class="caption mono">Operational Closure · De Nederlandsche Bank, Amsterdam, 2026–27 · from oracles in JavaScript to a local language model</div>
 </section>
 <section class="slide">
-  <h2>Autonomous in Varela’s sense:</h2>
-  <h3 style="margin-top:4vh;opacity:.85">it answers from its own organisation, not from my instructions.</h3>
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line">My earlier oracles were algorithms I wrote.</p>
+  <p class="line small stage late">Every answer was already in my code.</p>
 </section>
-<section class="slide">
-  <h2>I don’t need it to have a mind.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">I need it to be other than me.</h3>
+<section class="slide" data-s="own">
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line">Fiat runs on a model I did not write and cannot fully read.</p>
+  <p class="line small stage late">I give up control over what it says.</p>
+</section>
+<section class="slide" data-s="own">
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line">Autonomous in Varela’s sense:</p>
+  <p class="line small stage late">it answers from its own organisation, not from my instructions.</p>
+</section>
+<section class="slide" data-s="own">
+  <div class="label mono">5 · An autonomous other</div>
+  <p class="line">I don’t need it to have a mind.</p>
+  <p class="line small stage late">I need it to be other than me.</p>
 </section>
 <section class="slide">
   <div class="label mono">Fiat · how it is built · prototype</div>
@@ -222,8 +307,9 @@
   </div>
 </section>
 <section class="slide">
-  <h2>Local. Offline. No logs. Open code.</h2>
-  <h3 style="margin-top:4vh;opacity:.85">These are not aesthetic choices.<br>They come from public-interest technology.</h3>
+  <div class="label mono">Fiat · how it is built · prototype</div>
+  <p class="line">Local. Offline. No logs. Open code.</p>
+  <p class="line small stage late">These are not aesthetic choices.<br>They come from public-interest technology.</p>
 </section>
 <section class="slide">
   <div class="label mono">Fiat · in development</div>
@@ -234,70 +320,93 @@
     <p><b>Question</b>what changes when a machine offers a voice instead of a ranked list?</p>
   </div>
 </section>
-<section class="slide img" data-veil=".9" data-quiet="1">
-  <img src="images/annunciation-fra-angelico.jpg" alt="The Annunciation by Fra Angelico">
-  <div class="cap mono">Fra Angelico, The Annunciation, c. 1425–1426 · Museo Nacional del Prado</div>
+
+<section class="slide dissolve" data-quiet="1">
+  <div class="whole"></div>
 </section>
-<section class="slide" data-veil=".35" data-quiet="1">
-  <div class="fiat-latin">fiat mihi secundum verbum tuum</div>
+<section class="slide dissolve" data-quiet="1">
+  <p class="line latin stage" style="font-size:3.4vw">fiat mihi secundum verbum tuum</p>
 </section>
-<section class="slide">
-  <h1 style="font-size:6vw">Danae Tapia</h1>
-  <p class="mono small" style="margin-top:4vh">danaetapia.nl</p>
+<section class="slide dissolve">
+  <h1 class="title" style="font-size:4.4vw">Danae Tapia</h1>
+  <p class="src mono">danaetapia.nl</p>
 </section>
 
 <div id="count" class="mono"></div>
 <script>
-/* ---------- The red field: slow layers that flow, then break into cells ---------- */
-const cv = document.getElementById('field'), cx = cv.getContext('2d');
-const lo = document.createElement('canvas'), lx = lo.getContext('2d');
-const LW = 48, LH = 27; lo.width = LW; lo.height = LH;
-let W, H;
-function size(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
-addEventListener('resize', size); size();
-
-const blobs = Array.from({length:6}, (_, i) => ({
-  x: Math.random(), y: Math.random(), r: .35 + Math.random() * .35,
-  sx: .00004 + Math.random() * .00006, sy: .00003 + Math.random() * .00005, p: i * 1.7,
-  c: [[210,10,0],[150,0,0],[255,40,20],[120,0,10],[230,25,10],[90,0,0]][i]
-}));
-let quiet = 1;  // 1 = full field, lower = dimmer
-function draw(t){
-  lx.fillStyle = 'rgb(70,0,0)'; lx.fillRect(0, 0, LW, LH);
-  for (const b of blobs){
-    const x = (.5 + .5 * Math.sin(t * b.sx + b.p)) * LW, y = (.5 + .5 * Math.cos(t * b.sy + b.p)) * LH;
-    const g = lx.createRadialGradient(x, y, 0, x, y, b.r * LW);
-    g.addColorStop(0, `rgba(${b.c},.85)`); g.addColorStop(1, `rgba(${b.c},0)`);
-    lx.fillStyle = g; lx.fillRect(0, 0, LW, LH);
-  }
-  // flow
-  cx.globalAlpha = 1; cx.imageSmoothingEnabled = true; cx.drawImage(lo, 0, 0, W, H);
-  // cells: fade in and out slowly
-  const cells = Math.max(0, Math.sin(t * .00009)) ** 3;
-  if (cells > .01){ cx.globalAlpha = cells; cx.imageSmoothingEnabled = false; cx.drawImage(lo, 0, 0, W, H); }
-  cx.globalAlpha = 1;
-  requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-
-/* ---------- Slides ---------- */
 const slides = [...document.querySelectorAll('.slide')];
-const veil = document.getElementById('veil'), count = document.getElementById('count');
+const count = document.getElementById('count');
 let i = 0;
+
+/* 2 · rows of Hegel's word */
+const rows = document.getElementById('rows');
+for (let r = 0; r < 40; r++){ const d = document.createElement('div'); d.textContent = 'lion '.repeat(60); d.dataset.k = 0; d.dataset.v = 1 + r % 3; rows.appendChild(d); }
+setInterval(() => {
+  if (!document.body.classList.contains('s-rows')) return;
+  const odd = Math.floor(Date.now() / 700) % 2;
+  [...rows.children].forEach((d, r) => {
+    if (r % 2 === odd){ d.dataset.k = (+d.dataset.k + +d.dataset.v) % 30; d.style.transform = `translateX(-${d.dataset.k * 5}ch)`; }
+  });
+}, 700);
+
+/* 3 · the red field that rises */
+const fl = document.getElementById('fl'), fx = fl.getContext('2d');
+const FW = 48, FH = 27; fl.width = FW; fl.height = FH;
+const blobs = Array.from({length:6}, (_, k) => ({ r:.25 + Math.random()*.3, sx:.00007 + Math.random()*.0001, sy:.00005 + Math.random()*.00008, p:k*1.7 }));
+function field(t){
+  const img = fx.createImageData(FW, FH);
+  for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++){
+    let v = 0;
+    for (const b of blobs){ const bx = (.5 + .5*Math.sin(t*b.sx + b.p))*FW, by = (.5 + .5*Math.cos(t*b.sy + b.p))*FH; v += Math.max(0, 1 - Math.hypot((x-bx)/FW, (y-by)/FH)/b.r); }
+    v = Math.min(1, v*.6); const o = (y*FW + x)*4;
+    img.data[o] = 200 + 40*v; img.data[o+1] = 10 + 14*v; img.data[o+2] = 8 + 6*v; img.data[o+3] = 255;
+  }
+  fx.putImageData(img, 0, 0);
+}
+
+/* 5 · cells on their own clock: irregular steps, a cluster that wanders */
+const own = document.getElementById('own'), ox = own.getContext('2d');
+const OW = 64, OH = 36; own.width = OW; own.height = OH;
+const agent = {x:.8, y:.82, dx:.01, dy:-.006, size:.14}; let nextStep = 0;
+function stepOwn(now){
+  if (now < nextStep) return;
+  nextStep = now + 120 + Math.random() * (Math.random() < .2 ? 2200 : 500);
+  if (Math.random() < .25){ agent.dx = (Math.random() - .5) * .04; agent.dy = (Math.random() - .5) * .03; }
+  agent.size = Math.min(.16, Math.max(.07, agent.size + (Math.random() - .5) * .03));
+  agent.x = Math.min(.92, Math.max(.08, agent.x + agent.dx)); agent.y = Math.min(.88, Math.max(.12, agent.y + agent.dy));
+  // keep away from the text in the middle
+  if (Math.abs(agent.x - .5) < .42 && Math.abs(agent.y - .5) < .3){ agent.y = agent.y < .5 ? .18 : .82; agent.dy = (agent.y < .5 ? -1 : 1) * .01; }
+  ox.clearRect(0, 0, OW, OH);
+  for (let y = 0; y < OH; y++) for (let x = 0; x < OW; x++){
+    const d = Math.hypot((x/OW - agent.x) * 1.78, y/OH - agent.y) / agent.size + (Math.random() - .5) * .5;
+    if (d < 1){ const l = d < .4 ? 1 : d < .7 ? .7 : .45; ox.fillStyle = `rgb(${Math.round(235*l)},${Math.round(16*l)},${Math.round(8*l)})`; ox.fillRect(x, y, 1, 1); }
+  }
+}
+
+function loop(now){
+  const b = document.body.classList;
+  if (!b.contains('hc')){ if (b.contains('s-flood')) field(now); if (b.contains('s-own')) stepOwn(now); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
 function show(n){
   i = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, k) => s.classList.toggle('on', k === i));
-  veil.style.opacity = slides[i].dataset.veil ?? '.18';
+  const st = (slides[i].dataset.s || '').split(' ').filter(Boolean);
+  const hc = document.body.classList.contains('hc');
+  document.body.className = st.map(x => x === 'dense' ? 'dense' : x === 'paper' ? 'paper' : 's-' + x).join(' ') + (hc ? ' hc' : '');
   count.textContent = slides[i].dataset.quiet ? '' : `${i + 1} / ${slides.length}`;
+  if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
 }
 addEventListener('keydown', e => {
-  if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
-  else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
-  else if (e.key === 'c' || e.key === 'C') document.body.classList.toggle('hc');
-  else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); show(i - 1); }
+  else if (e.key === 'c' || e.key === 'C'){ document.body.classList.toggle('hc'); }
+  else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
 addEventListener('click', () => show(i + 1));
-show(0);
+show((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
 </body>
 </html>
