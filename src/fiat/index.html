@@ -13,27 +13,30 @@
     color:#fff6f0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
   .slide.on{opacity:1}
   .mono{font-family:"Courier New",Courier,"Liberation Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
-  .label{font-size:1.5vw;opacity:.75;margin-bottom:3vh}
+  .label{font-size:1.9vw;opacity:.75;margin-bottom:3vh}
   .label::before{content:"▮ ";color:#ff2a1a}
   h1{font-size:9vw;font-weight:400;margin:0;letter-spacing:-.02em;line-height:.95}
   h2{font-size:5.2vw;font-weight:400;margin:0;line-height:1.08;letter-spacing:-.01em;max-width:80vw}
   h3{font-size:3.4vw;font-weight:400;margin:0;line-height:1.2;max-width:78vw}
   p{font-size:2.3vw;line-height:1.35;margin:1.2vh 0;max-width:70vw}
-  .small{font-size:1.6vw;opacity:.8}
+  .small{font-size:2vw;opacity:.8}
   .latin{font-style:italic}
   .list p{margin:.6vh 0;display:grid;grid-template-columns:24vw 1fr;align-items:baseline;max-width:none}
   .list b{font-weight:400;display:inline-block;font-family:"Courier New",Courier,monospace;
     text-transform:uppercase;font-size:1.9vw;letter-spacing:.04em}
   .quote{font-size:3.6vw;line-height:1.2;max-width:76vw}
-  .src{font-size:1.4vw;opacity:.7;margin-top:3vh}
+  .src{font-size:1.8vw;opacity:.85;margin-top:3vh}
   #count{position:fixed;right:2.4vw;bottom:2vh;color:#fff6f0;opacity:.4;font-size:1vw;z-index:5}
 
   .img{align-items:center;padding:4vh 4vw}
   .img img{max-width:92vw;max-height:80vh;object-fit:contain;display:block;box-shadow:0 0 60px rgba(0,0,0,.5)}
-  .img .cap{font-size:1.1vw;opacity:.7;margin-top:2vh;text-align:center}
+  .img .cap{font-size:1.5vw;opacity:.85;margin-top:2vh;text-align:center}
   .verse{font-size:4vw;line-height:1.2;max-width:80vw}
-  .ref{font-size:1.4vw;opacity:.7;margin-top:3vh}
+  .ref{font-size:1.8vw;opacity:.85;margin-top:3vh}
   .fiat-latin{font-size:5.6vw;line-height:1.15;font-style:italic;max-width:84vw}
+  body.hc canvas{opacity:0}
+  body.hc{background:#000}
+  body.hc #veil{opacity:0 !important}
 </style>
 </head>
 <body>
@@ -290,6 +293,7 @@ function show(n){
 addEventListener('keydown', e => {
   if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
   else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  else if (e.key === 'c' || e.key === 'C') document.body.classList.toggle('hc');
   else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 });
 addEventListener('click', () => show(i + 1));
