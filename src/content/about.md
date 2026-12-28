@@ -2,7 +2,7 @@
 portrait:
 links:
   - label: Email
-    url: mailto:danae@danaetapia.nl
+    url: mailto:danae@digitalwitchcraft.works
   - label: CV
     url: cv.pdf
   - label: LinkedIn
