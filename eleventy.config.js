@@ -21,6 +21,9 @@ export default function (eleventyConfig) {
   // The 40C3 talk (danaetapia.nl/fiat) is a finished HTML page: copy it as is.
   eleventyConfig.ignores.add("src/fiat/**");
   eleventyConfig.addPassthroughCopy("src/fiat");
+  // The reading library (danaetapia.nl/aleph) is an encrypted, finished HTML page: copy it as is.
+  eleventyConfig.ignores.add("src/aleph/**");
+  eleventyConfig.addPassthroughCopy("src/aleph");
   eleventyConfig.addPassthroughCopy({ "src/files": "/" });
 
   return {
